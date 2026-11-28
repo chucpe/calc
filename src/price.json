@@ -1026,7 +1026,10 @@
   {
     "name": "Б00Ш4Сонома",
     "altName": "Ш4Сонома",
-    "holes": 1408
+    "holes": 1408,
+    "totalAreaM": 57.68,
+    "totalEdgeM": 329.4,
+    "totalCutM": 705.05
   },
   {
     "name": "Б0078ДСонома",
