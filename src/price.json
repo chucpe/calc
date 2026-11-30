@@ -1337,7 +1337,10 @@
   {
     "name": "Б00С6Белый",
     "altName": "С6Белый",
-    "holes": 1470
+    "holes": 1470,
+    "totalAreaM": 30.58,
+    "totalEdgeM": 230.91,
+    "totalCutM": 442.17
   },
   {
     "name": "Б00Т82ВотанБелый ЗР",
