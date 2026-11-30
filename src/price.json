@@ -997,7 +997,10 @@
   {
     "name": "Б00В2Бетон",
     "altName": "В2Бетон",
-    "holes": 2430
+    "holes": 2430,
+    "totalAreaM": 52.63,
+    "totalEdgeM": 722.7,
+    "totalCutM": 1154.52
   },
   {
     "name": "Е1ВенгеКаньон",
@@ -1274,7 +1277,10 @@
   {
     "name": "Б00Т30Белый",
     "altName": "Т30Белый",
-    "holes": 1480
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
   },
   {
     "name": "Б0074Белый",
