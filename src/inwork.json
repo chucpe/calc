@@ -1,13 +1,145 @@
 [
   {
-    "id": "8da8ca2f-3781-43d3-80c7-7d14a524af13",
-    "name": "Б0073Белый",
+    "id": "d4f29fbd-5fe2-4a05-8f6b-5293c6a10b6f",
+    "name": "Б00В2Бетон",
     "firstName": "",
     "lastName": "",
     "status": "Не назначен",
     "date": "",
     "startDateTime": null,
     "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "a7430f7f-271a-4813-b7a3-8a33d067e0bc",
+    "name": "СтолЦарга110*60СономаЧерныеНожки",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "58db50fc-bfca-4d55-b143-dc66d309c6f9",
+    "name": "Б004Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "48709eff-3047-4145-ba39-0398af9aaf0b",
+    "name": "Б004Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "6aec8ecd-1ddd-442c-bb9f-99c1df5cc570",
+    "name": "Б00Ш1Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "a15ffe17-84eb-49b6-bf5d-eb6bed4b2b9b",
+    "name": "Б0073МБелый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "702fbd09-a8c9-4726-9626-b18d21925a39",
+    "name": "Б00Ш7Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "d5f28480-6590-4fa0-98e9-4ecb56541cbf",
+    "name": "Б00Ш7Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "e7c69975-4ac5-4df6-8c58-03f98b54957d",
+    "name": "Б00Т30Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "a038fb8a-e784-4173-a8ea-0a44bfdba026",
+    "name": "Б00Т30Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "03f0421f-b7a3-4820-9f5a-3d77abbd844a",
+    "name": "Б0074Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "9003499d-d141-4dbd-9af5-21c9449a68f0",
+    "name": "Б0074Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "8da8ca2f-3781-43d3-80c7-7d14a524af13",
+    "name": "Б0073Белый",
+    "firstName": "Валерий",
+    "lastName": "Петров",
+    "status": "Завершен",
+    "date": "26.11.2026 11:54",
+    "startDateTime": "2026-11-26T08:00:10.179Z",
+    "cancelDateTime": "2026-11-26T08:54:23.993Z",
     "execCount": 1
   },
   {
