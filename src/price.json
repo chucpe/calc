@@ -878,7 +878,10 @@
   {
     "name": "Б0044Белый",
     "altName": "А44Белый",
-    "holes": 2304
+    "holes": 2304,
+    "totalAreaM": 45.35,
+    "totalEdgeM": 265.72,
+    "totalCutM": 608.53
   },
   {
     "name": "Б00Ш20Белый",
@@ -1782,7 +1785,10 @@
   {
     "name": "Б00Т39БелыйЧР",
     "altName": "Т39БелыйЧР",
-    "holes": 1960
+    "holes": 1960,
+    "totalAreaM": 46.55,
+    "totalEdgeM": 207.32,
+    "totalCutM": 602.24
   },
   {
     "name": "Б00В1Белый",
@@ -1972,7 +1978,10 @@
   {
     "name": "Б00С14Графит",
     "altName": "С14Графит",
-    "holes": 2640
+    "holes": 2640,
+    "totalAreaM": 44.6,
+    "totalEdgeM": 399.48,
+    "totalCutM": 913.68
   },
   {
     "name": "Б0042СономаБелый",
