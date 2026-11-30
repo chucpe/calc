@@ -161,7 +161,10 @@
   {
     "name": "Б00Ш1Белый",
     "altName": "Ш1Белый",
-    "holes": 1008
+    "holes": 1008,
+    "totalAreaM": 53.6,
+    "totalEdgeM": 194.32,
+    "totalCutM": 573.99
   },
   {
     "name": "Б004ДБелый",
@@ -250,7 +253,10 @@
   {
     "name": "Б00Ш13Белый",
     "altName": "Ш13Белый",
-    "holes": 2580
+    "holes": 2580,
+    "totalAreaM": 55.62,
+    "totalEdgeM": 315.24,
+    "totalCutM": 918.12
   },
   {
     "name": "Б002Сонома",
