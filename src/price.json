@@ -653,7 +653,10 @@
   {
     "name": "Б00С3Вотан",
     "altName": "С3Вотан",
-    "holes": 1960
+    "holes": 1960,
+    "totalAreaM": 49.49,
+    "totalEdgeM": 279.88,
+    "totalCutM": 661.24
   },
   {
     "name": "Б00Т41БелыйЗР",
