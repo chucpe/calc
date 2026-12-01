@@ -976,7 +976,10 @@
   {
     "name": "Б00С13Сонома",
     "altName": "С13Сонома",
-    "holes": 1196
+    "holes": 1196,
+    "totalAreaM": 43.47,
+    "totalEdgeM": 260.22,
+    "totalCutM": 502.13
   },
   {
     "name": "Б00Ш2Сонома",
