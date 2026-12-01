@@ -85,7 +85,10 @@
   {
     "name": "Б00Ш3Сонома",
     "altName": "Ш3Сонома",
-    "holes": 1664
+    "holes": 1664,
+    "totalAreaM": 49.85,
+    "totalEdgeM": 235.79,
+    "totalCutM": 704.2
   },
   {
     "name": "Б00Т65БелыйЗР",
