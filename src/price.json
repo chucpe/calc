@@ -2112,7 +2112,10 @@
   {
     "name": "Б005Сонома",
     "altName": "А5Сонома",
-    "holes": 1620
+    "holes": 1620,
+    "totalAreaM": 46.51,
+    "totalEdgeM": 293.75,
+    "totalCutM": 550.57
   },
   {
     "name": "Б00О2БелыйЗР",
