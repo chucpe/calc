@@ -796,7 +796,10 @@
   {
     "name": "Б00Ш8",
     "altName": "Ш8",
-    "holes": 2160
+    "holes": 2160,
+    "totalAreaM": 55.24,
+    "totalEdgeM": 255.91,
+    "totalCutM": 748.83
   },
   {
     "name": "Б00С11Вотан",
