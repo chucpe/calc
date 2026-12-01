@@ -156,7 +156,10 @@
   {
     "name": "Б00С8Белый",
     "altName": "С8Белый",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 28.7,
+    "totalEdgeM": 187.64,
+    "totalCutM": 332.04
   },
   {
     "name": "Б00Ш1Белый",
