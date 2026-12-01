@@ -988,7 +988,10 @@
   {
     "name": "Б00С4Бетон",
     "altName": "С4Бетон",
-    "holes": 1504
+    "holes": 1504,
+    "totalAreaM": 43.65,
+    "totalEdgeM": 245.92,
+    "totalCutM": 541.66
   },
   {
     "name": "Б0044ГрафитВотан",
