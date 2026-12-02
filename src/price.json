@@ -499,7 +499,10 @@
   {
     "name": "Б004ДВенге",
     "altName": "А4ДВенге",
-    "holes": 2360
+    "holes": 2360,
+    "totalAreaM": 52.14,
+    "totalEdgeM": 339.04,
+    "totalCutM": 636.8
   },
   {
     "name": "Б00В1Венге",
