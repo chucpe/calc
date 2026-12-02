@@ -1266,7 +1266,10 @@
   {
     "name": "Б0078ДВенге",
     "altName": "А78ДВенге",
-    "holes": 2052
+    "holes": 2052,
+    "totalAreaM": 49.58,
+    "totalEdgeM": 306.93,
+    "totalCutM": 595.85
   },
   {
     "name": "Б007Венге",
