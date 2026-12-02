@@ -867,7 +867,10 @@
   {
     "name": "Б0079Венге",
     "altName": "А79Венге",
-    "holes": 2496
+    "holes": 2496,
+    "totalAreaM": 51.61,
+    "totalEdgeM": 347.52,
+    "totalCutM": 651.07
   },
   {
     "name": "Б0079Бетон",
@@ -1269,7 +1272,10 @@
   {
     "name": "Б0078Венге",
     "altName": "А78Венге",
-    "holes": 1960
+    "holes": 1960,
+    "totalAreaM": 49.72,
+    "totalEdgeM": 334.2,
+    "totalCutM": 555.96
   },
   {
     "name": "Б00С2Венге",
