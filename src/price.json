@@ -779,7 +779,10 @@
   {
     "name": "Б00С6Венге",
     "altName": "С6Венге",
-    "holes": 1470
+    "holes": 1470,
+    "totalAreaM": 30.58,
+    "totalEdgeM": 230.91,
+    "totalCutM": 442.17
   },
   {
     "name": "Б00С5Венге",
