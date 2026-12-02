@@ -1252,7 +1252,10 @@
   {
     "name": "Б00С11Венге",
     "altName": "С11Венге",
-    "holes": 954
+    "holes": 954,
+    "totalAreaM": 37.83,
+    "totalEdgeM": 282.86,
+    "totalCutM": 490.62
   },
   {
     "name": "Б0078ДВенге",
