@@ -2010,7 +2010,10 @@
   {
     "name": "Б00Т40БелыйЧР",
     "altName": "Т40БелыйЧР",
-    "holes": 1600
+    "holes": 1600,
+    "totalAreaM": 52.6,
+    "totalEdgeM": 254.1,
+    "totalCutM": 648.8
   },
   {
     "name": "Б0021Вотан",
