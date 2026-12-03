@@ -1770,7 +1770,10 @@
   {
     "name": "Б00Т7БелыйЗР",
     "altName": "Т7БелыйЗР",
-    "holes": 2480
+    "holes": 2480,
+    "totalAreaM": 55.16,
+    "totalEdgeM": 253.88,
+    "totalCutM": 837.8
   },
   {
     "name": "КомпСтолГрафит-КромкаГрафит",
@@ -2537,5 +2540,21 @@
     "name": "Б00Т37МолочныйЗР",
     "altName": "Т37МолочныйЗР",
     "holes": 1760
+  },
+  {
+    "name": "Б0085Сонома",
+    "altName": "А85Сонома",
+    "holes": 2688,
+    "totalAreaM": 56.89,
+    "totalEdgeM": 586.33,
+    "totalCutM": 959.13
+  },
+  {
+    "name": "Б0089Сонома",
+    "altName": "А89Сонома",
+    "holes": 3080,
+    "totalAreaM": 54.57,
+    "totalEdgeM": 428.24,
+    "totalCutM": 798.49
   }
 ]
