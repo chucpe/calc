@@ -1,5 +1,49 @@
 [
   {
+    "id": "75af1cd0-d3fa-4e27-8cb6-f000c0024c79",
+    "name": "Б00Ст1Сонома",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "6c8ec48a-4d67-430d-a16c-523ed7478053",
+    "name": "Б00Ст1Сонома",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "6530094c-72ab-47fb-9f9a-620eff89a381",
+    "name": "Б00Ш1Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "c75b2cd8-827c-49d9-87d0-a5c6dd3cf030",
+    "name": "Б00Т41БелыйЗР",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
     "id": "495965c5-a1e9-4b57-9839-79a6db2b2741",
     "name": "Б00С11Венге",
     "firstName": "",
