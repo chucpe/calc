@@ -1952,7 +1952,10 @@
     "name": "Б00Ст1Сонома",
     "altName": "Ст1Сонома",
     "holes": 1024,
-    "totalGrooveM": 96
+    "totalGrooveM": 96,
+    "totalAreaM": 56.46,
+    "totalEdgeM": 210.1,
+    "totalCutM": 560.24
   },
   {
     "name": "Б00Т37ВотанБелыйЗР",
