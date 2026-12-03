@@ -682,7 +682,10 @@
   {
     "name": "Б00Т41БелыйЗР",
     "altName": "Т41БелыйЗР",
-    "holes": 1600
+    "holes": 1600,
+    "totalAreaM": 52.6,
+    "totalEdgeM": 254.1,
+    "totalCutM": 648.8
   },
   {
     "name": "Б00С4Вотан",
@@ -1754,7 +1757,10 @@
   {
     "name": "Б0083Белый",
     "altName": "А83Белый",
-    "holes": 3480
+    "holes": 3480,
+    "totalAreaM": 47.15,
+    "totalEdgeM": 360.2,
+    "totalCutM": 591.24
   },
   {
     "name": "Б0083Графит",
