@@ -98,7 +98,10 @@
   {
     "name": "Б00Ш3Венге",
     "altName": "Ш3Венге",
-    "holes": 1664
+    "holes": 1664,
+    "totalAreaM": 49.85,
+    "totalEdgeM": 235.79,
+    "totalCutM": 704.2
   },
   {
     "name": "Б00Ш14Белый",
@@ -1996,7 +1999,10 @@
   {
     "name": "Б00С12Венге",
     "altName": "С12Венге",
-    "holes": 1840
+    "holes": 1840,
+    "totalAreaM": 45.45,
+    "totalEdgeM": 335.52,
+    "totalCutM": 629.12
   },
   {
     "name": "Б00С14Белый",
@@ -2383,7 +2389,10 @@
   {
     "name": "СтолЦарга90*60БелыйБелыеНожки",
     "altName": "СтолЦарга90*60БелыйБелыеНожки",
-    "holes": 400
+    "holes": 400,
+    "totalAreaM": 31.8,
+    "totalEdgeM": 74.3,
+    "totalCutM": 308.04
   },
   {
     "name": "Б00Т85БелыйЗР",
@@ -2558,6 +2567,14 @@
   {
     "name": "Б0089Сонома",
     "altName": "А89Сонома",
+    "holes": 3080,
+    "totalAreaM": 54.57,
+    "totalEdgeM": 428.24,
+    "totalCutM": 798.49
+  },
+  {
+    "name": "Б0089Венге",
+    "altName": "А89Венге",
     "holes": 3080,
     "totalAreaM": 54.57,
     "totalEdgeM": 428.24,
