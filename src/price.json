@@ -2609,5 +2609,13 @@
     "totalAreaM": 54.57,
     "totalEdgeM": 428.24,
     "totalCutM": 798.49
+  },
+  {
+    "name": "Б00Ш15Графит",
+    "altName": "Ш15Графит",
+    "holes": 2754,
+    "totalAreaM": 68.45,
+    "totalEdgeM": 347.56,
+    "totalCutM": 970.1
   }
 ]
