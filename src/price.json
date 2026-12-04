@@ -1243,7 +1243,10 @@
   {
     "name": "Б00С8ГрафитКромкаЧерная",
     "altName": "С8ГрафитКромкаЧерная",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 28.7,
+    "totalEdgeM": 187.64,
+    "totalCutM": 332.04
   },
   {
     "name": "Б00Т29ВотанМолочныйЗР",
@@ -1977,7 +1980,10 @@
   {
     "name": "Б00Т44ВотанГрафитЗР",
     "altName": "Т44ВотанГрафитЗР",
-    "holes": 2560
+    "holes": 2560,
+    "totalAreaM": 52.86,
+    "totalEdgeM": 164.07,
+    "totalCutM": 765.42
   },
   {
     "name": "Б00Т37ГрафиЧР",
@@ -2617,5 +2623,13 @@
     "totalAreaM": 68.45,
     "totalEdgeM": 347.56,
     "totalCutM": 970.1
+  },
+  {
+    "name": "Б0085Вотан",
+    "altName": "А85Вотан",
+    "holes": 2688,
+    "totalAreaM": 56.89,
+    "totalEdgeM": 586.33,
+    "totalCutM": 959.13
   }
 ]
