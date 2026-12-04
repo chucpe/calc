@@ -1898,7 +1898,10 @@
   {
     "name": "Б00В2Венге",
     "altName": "В2Венге",
-    "holes": 2430
+    "holes": 2430,
+    "totalAreaM": 52.63,
+    "totalEdgeM": 722.7,
+    "totalCutM": 1154.52
   },
   {
     "name": "Б0079Вотан",
@@ -2081,7 +2084,10 @@
   {
     "name": "Б00В2Вотан",
     "altName": "В2Вотан",
-    "holes": 2430
+    "holes": 2430,
+    "totalAreaM": 52.63,
+    "totalEdgeM": 722.7,
+    "totalCutM": 1154.52
   },
   {
     "name": "Б00В1Сонома",
@@ -2575,6 +2581,30 @@
   {
     "name": "Б0089Венге",
     "altName": "А89Венге",
+    "holes": 3080,
+    "totalAreaM": 54.57,
+    "totalEdgeM": 428.24,
+    "totalCutM": 798.49
+  },
+  {
+    "name": "Б00Ш7Графит",
+    "altName": "Ш7Графит",
+    "holes": 1152,
+    "totalAreaM": 51.27,
+    "totalEdgeM": 282.14,
+    "totalCutM": 658.75
+  },
+  {
+    "name": "Б0089Вотан",
+    "altName": "А89Вотан",
+    "holes": 3080,
+    "totalAreaM": 54.57,
+    "totalEdgeM": 428.24,
+    "totalCutM": 798.49
+  },
+  {
+    "name": "Б0089Графит",
+    "altName": "А89Графит",
     "holes": 3080,
     "totalAreaM": 54.57,
     "totalEdgeM": 428.24,
