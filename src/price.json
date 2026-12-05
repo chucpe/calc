@@ -815,7 +815,10 @@
   {
     "name": "Б0078ДБелый",
     "altName": "А78ДБелый",
-    "holes": 2052
+    "holes": 2052,
+    "totalAreaM": 49.58,
+    "totalEdgeM": 306.93,
+    "totalCutM": 595.85
   },
   {
     "name": "Б00Ш8",
