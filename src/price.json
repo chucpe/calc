@@ -144,7 +144,10 @@
   {
     "name": "Б004МБелый",
     "altName": "А4МБелый",
-    "holes": 1792
+    "holes": 1792,
+    "totalAreaM": 49.93,
+    "totalEdgeM": 350,
+    "totalCutM": 639.05
   },
   {
     "name": "Б00Т40ГрафитЧР",
@@ -523,7 +526,10 @@
   {
     "name": "Б0083ЧерныйВенге",
     "altName": "А83ЧерныйВенге",
-    "holes": 3480
+    "holes": 3480,
+    "totalAreaM": 47.15,
+    "totalEdgeM": 360.2,
+    "totalCutM": 591.24
   },
   {
     "name": "Б00С8ЧерныйКромкаКрасная",
@@ -549,7 +555,10 @@
   {
     "name": "Б00С11Белый",
     "altName": "С11Белый",
-    "holes": 954
+    "holes": 954,
+    "totalAreaM": 37.83,
+    "totalEdgeM": 282.86,
+    "totalCutM": 490.62
   },
   {
     "name": "Б002Каньон",
