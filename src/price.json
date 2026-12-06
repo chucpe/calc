@@ -2661,5 +2661,13 @@
     "totalAreaM": 56.89,
     "totalEdgeM": 586.33,
     "totalCutM": 959.13
+  },
+  {
+    "name": "Б00Т7БелыйЧР",
+    "altName": "Т7БелыйЧР",
+    "holes": 2480,
+    "totalAreaM": 55.16,
+    "totalEdgeM": 253.88,
+    "totalCutM": 837.8
   }
 ]
