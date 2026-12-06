@@ -2688,5 +2688,21 @@
     "totalAreaM": 44.35,
     "totalEdgeM": 220.18,
     "totalCutM": 562.16
+  },
+  {
+    "name": "Б00Т30ВотанБелый ",
+    "altName": "Т30ВотанБелый ",
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
+  },
+  {
+    "name": "Б00Т36ВотанМолочныйЗР",
+    "altName": "Т36ВотанМолочныйЗР",
+    "holes": 1760,
+    "totalAreaM": 44.86,
+    "totalEdgeM": 207.32,
+    "totalCutM": 577.16
   }
 ]
