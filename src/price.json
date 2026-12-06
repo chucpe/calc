@@ -1637,7 +1637,10 @@
   {
     "name": "Б0043Бетон",
     "altName": "А43Бетон",
-    "holes": 2240
+    "holes": 2240,
+    "totalAreaM": 54.84,
+    "totalEdgeM": 271.36,
+    "totalCutM": 658.48
   },
   {
     "name": "Б004МВотан",
@@ -2083,7 +2086,10 @@
   {
     "name": "Б0044Венге",
     "altName": "А44Венге",
-    "holes": 2304
+    "holes": 2304,
+    "totalAreaM": 45.35,
+    "totalEdgeM": 265.72,
+    "totalCutM": 608.53
   },
   {
     "name": "Б0042ВенгеКаньон",
