@@ -2715,5 +2715,13 @@
     "totalAreaM": 44.35,
     "totalEdgeM": 220.18,
     "totalCutM": 562.16
+  },
+  {
+    "name": "Б00Т30ВотанГрафит ",
+    "altName": "Т30ВотанГрафит ",
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
   }
 ]
