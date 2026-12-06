@@ -2749,13 +2749,5 @@
     "totalAreaM": 46.55,
     "totalEdgeM": 207.32,
     "totalCutM": 602.24
-  },
-  {
-    "name": "Б00Т30Молочный",
-    "altName": "Т30Молочный",
-    "holes": 1480,
-    "totalAreaM": 44.35,
-    "totalEdgeM": 220.18,
-    "totalCutM": 562.16
   }
 ]
