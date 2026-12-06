@@ -5,7 +5,8 @@
     "lastName": "Алманцев",
     "workplace": "kdt",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "665baccf-21cb-4c85-8cb4-ec57d964e694"
   },
   {
     "number": 9609,
@@ -13,7 +14,8 @@
     "lastName": "Курбатов",
     "workplace": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "12d6d43c-0691-41c2-aec9-fa91032a8e0d"
   },
   {
     "number": 1961,
@@ -21,7 +23,8 @@
     "lastName": "Маматов",
     "workplace": "nihuahua",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "ac82e343-f922-4ecf-a8b9-0a03240f02c3"
   },
   {
     "number": 7677,
@@ -29,7 +32,8 @@
     "lastName": "Шеин",
     "workplace": "huahua",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "c7f0a849-634e-4d6d-9015-3ed9de988a2e"
   },
   {
     "number": 7070,
@@ -37,7 +41,8 @@
     "lastName": "Абдуллаев",
     "workplace": "2kdt",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "c03596db-195c-49f4-be7f-b3e61b4dd6df"
   },
   {
     "number": 5295,
@@ -45,7 +50,8 @@
     "lastName": "Петров",
     "workplace": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "972cc516-5ecf-4460-b7b7-32abb10b1428"
   },
   {
     "number": 7071,
@@ -53,7 +59,8 @@
     "lastName": "Суслов",
     "machine": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "beb86c4f-ad1d-4f1e-98e6-df8e7ba63610"
   },
   {
     "number": 2938,
@@ -61,7 +68,8 @@
     "lastName": "Плотников",
     "workplace": "huahua",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "db2daf46-dd18-4011-8a3e-167627b53b55"
   },
   {
     "number": 6192,
@@ -69,7 +77,8 @@
     "lastName": "Холкин",
     "workplace": "Мастер",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "a97494b1-16be-40fe-9a99-01aa20a3f2d8"
   },
   {
     "number": 1368,
@@ -77,7 +86,8 @@
     "lastName": "Шувалов",
     "workplace": "beaver1",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "e04dba36-fa57-4bfa-9f09-691b33290b4e"
   },
   {
     "number": 1824,
@@ -85,7 +95,8 @@
     "lastName": "Глухов",
     "workplace": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "74db7908-be07-4def-85e3-2438f92bd64a"
   },
   {
     "number": 8960,
@@ -101,7 +112,8 @@
     "lastName": "Хитров",
     "workplace": "beaver2",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "72a5d8fb-2c11-4a9c-a9f6-f54aa81fd3d3"
   },
   {
     "number": 2602,
@@ -109,7 +121,8 @@
     "lastName": "Мирзегаев",
     "workplace": "kdt",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "3040373c-ae1d-4ce6-8d43-01b0e38c5251"
   },
   {
     "number": 2058,
@@ -117,7 +130,8 @@
     "lastName": "Привалихин",
     "workplace": "2kdt",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "31adce03-7f02-450b-884c-aa636363f75a"
   },
   {
     "number": 4362,
@@ -125,7 +139,8 @@
     "lastName": "Аристархов",
     "workplace": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "cae98974-2f60-4d8f-b69f-4850981d35fc"
   },
   {
     "number": 9942,
@@ -133,7 +148,8 @@
     "lastName": "Щеглов",
     "workplace": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "385b3f46-2fc8-4c5c-bcf5-a6cafd8490dd"
   },
   {
     "number": 4095,
@@ -141,7 +157,8 @@
     "lastName": "Халтурин",
     "workplace": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "046cab09-abc8-450c-b5b8-2c2748d4db7e"
   },
   {
     "number": 4348,
@@ -149,6 +166,7 @@
     "lastName": "Коцеруба",
     "workplace": "",
     "comments": "",
-    "workshift": ""
+    "workshift": "",
+    "id": "22433833-1c08-486b-8e7e-5be5ed4113e9"
   }
 ]
