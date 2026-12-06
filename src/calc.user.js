@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.35
+// @version      5.36
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -82,6 +82,48 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
             try { if (W !== window) patchFetch(window); } catch (e) {}
             try { patchFetch(globalThis); } catch (e) {}
         })();
+
+        // ==================================================================
+        // МОДУЛЬ: Скрываем заявки
+        // ==================================================================
+        (function() {
+            'use strict';
+
+            function processTree() {
+                if (window.__e8Settings && window.__e8Settings.hideOrders === false) return;
+
+                const buttons = document.querySelectorAll('button[data-slot="link"]');
+
+                buttons.forEach(btn => {
+                    const text = (btn.textContent || '').trim();
+                    if (!text.startsWith('Заявка №')) return;
+
+                    btn.style.setProperty('display', 'none', 'important');
+
+                    if (btn.getAttribute('aria-expanded') === 'false') {
+                        btn.click();
+                    }
+                });
+            }
+
+            function start() {
+                const url = window.location.href;
+                if (!url.includes('statusId=1')) return;
+
+                processTree();
+
+                const observer = new MutationObserver(() => {
+                    processTree();
+                });
+                observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
+
+                setInterval(processTree, 1000);
+            }
+
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+            else start();
+        })();
+
 
         // ==================================================================
         // МОДУЛЬ СТАТИСТИКИ
@@ -2009,8 +2051,8 @@ window.dispatchEvent(new Event('e8-stats-updated'));
         })();
 
       // ==================================================================
-// МОДУЛЬ «ОНЛАЙН» — кто сейчас работает
-// ==================================================================
+      // МОДУЛЬ «ОНЛАЙН» — кто сейчас работает
+      // ==================================================================
 (function() {
     'use strict';
     const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
@@ -2116,7 +2158,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                             resolve();
                         } else {
                             reject(new Error(`Ошибка: ${res.status}`));
-                        }
+                        }refreshOnline
                     },
                     onerror: () => reject(new Error('Сеть')),
                 });
@@ -2149,6 +2191,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                             const key = String(emp.number ?? emp.id ?? '');
                             if (!key) return;
                             map.set(key, {
+                                id: String(emp.id || ''),
                                 firstName: (emp.firstName || '').trim(),
                                 lastName: (emp.lastName || '').trim(),
                                 workplace: (emp.workplace || emp.machine || '').trim(),
@@ -2275,38 +2318,88 @@ window.dispatchEvent(new Event('e8-stats-updated'));
         panel.innerHTML = html;
     }
 
-    async function refreshOnline() {
+        async function refreshOnline() {
         const { map, raw } = await loadEmployees(true);
 
         if (!currentWorkPlanId) currentWorkPlanId = await fetchWorkPlanId();
-        if (!currentWorkPlanId) return;
 
-        await loadUsers(currentWorkPlanId);
+        if (currentWorkPlanId) {
+            await loadUsers(currentWorkPlanId);
 
-        let hasChanges = false;
-        const newRawList = [...raw];
+            let hasChanges = false;
+            const newRawList = [...raw];
 
-        usersCache.forEach(u => {
-            const id = Number(u.number ?? u.id ?? 0);
-            if (!id || BLOCKED_IDS.includes(id)) return;
+            usersCache.forEach(u => {
+                const id = Number(u.number ?? 0);
+                if (!id || BLOCKED_IDS.includes(id)) return;
 
-            if (!map.has(String(id))) {
-                newRawList.push({
-                    number: id,
-                    firstName: u.firstName || '',
-                    lastName: u.lastName || '',
-                    workplace: '',
-                    comments: '',
-                    workshift: ''
-                });
-                hasChanges = true;
-                console.log(`[e8-online] Добавлен новый пользователь: ${u.lastName} ${u.firstName} (${id})`);
+                const existingIndex = newRawList.findIndex(item => String(item.number) === String(id));
+
+                if (existingIndex !== -1) {
+                    if (!newRawList[existingIndex].id && u.id) {
+                        newRawList[existingIndex].id = u.id;
+                        hasChanges = true;
+                        console.log(`[e8-online] Обновлён ID для существующего: ${u.lastName} ${u.firstName} (${id})`);
+                    }
+                } else {
+                    newRawList.push({
+                        id: u.id,
+                        number: id,
+                        firstName: u.firstName || '',
+                        lastName: u.lastName || '',
+                        workplace: '',
+                        comments: '',
+                        workshift: ''
+                    });
+                    hasChanges = true;
+                    console.log(`[e8-online] Добавлен новый пользователь: ${u.lastName} ${u.firstName} (${id})`);
+                }
+            });
+
+            if (hasChanges) {
+                await saveEmployeesToGitHub(newRawList);
+                await loadEmployees(true);
             }
-        });
 
-        if (hasChanges) {
-            await saveEmployeesToGitHub(newRawList);
-            await loadEmployees(true);
+        } else {
+            console.log('[e8-online] Паллет не найден. Запуск прямого опроса пользователей по ID.');
+
+            const token = getToken();
+            if (!token) {
+                console.warn('[e8-online] Нет токена для прямого опроса.');
+                usersCache = [];
+            } else {
+                const usersToFetch = Array.from(map.values()).filter(emp =>
+                    emp.id && !BLOCKED_IDS.includes(Number(emp.number))
+                );
+
+                usersCache = [];
+
+                const fetchedUsers = await Promise.all(usersToFetch.map(async (emp) => {
+                    return new Promise((resolve) => {
+                        GM_xmlhttpRequest({
+                            method: 'GET',
+                            url: `${API_BASE}/api/v1/admin/users/${emp.id}`,
+                            headers: { 'Accept': 'application/json', 'Authorization': token },
+                            onload: (res) => {
+                                if (res.status === 200) {
+                                    try {
+                                        const data = JSON.parse(res.responseText);
+                                        if (!data.number && emp.number) data.number = Number(emp.number);
+                                        resolve(data);
+                                    } catch (e) { resolve(null); }
+                                } else {
+                                    resolve(null);
+                                }
+                            },
+                            onerror: () => resolve(null),
+                            timeout: 10000
+                        });
+                    });
+                }));
+
+                usersCache = fetchedUsers.filter(u => u !== null);
+            }
         }
 
         renderOnlineTable();
@@ -4192,46 +4285,6 @@ window.dispatchEvent(new Event('e8-stats-updated'));
             else start();
         })();
 
-        // ==================================================================
-        // МОДУЛЬ: Скрываем заявки
-        // ==================================================================
-        (function() {
-            'use strict';
-
-            function processTree() {
-                if (window.__e8Settings && window.__e8Settings.hideOrders === false) return;
-
-                const buttons = document.querySelectorAll('button[data-slot="link"]');
-
-                buttons.forEach(btn => {
-                    const text = (btn.textContent || '').trim();
-                    if (!text.startsWith('Заявка №')) return;
-
-                    btn.style.setProperty('display', 'none', 'important');
-
-                    if (btn.getAttribute('aria-expanded') === 'false') {
-                        btn.click();
-                    }
-                });
-            }
-
-            function start() {
-                const url = window.location.href;
-                if (!url.includes('statusId=1')) return;
-
-                processTree();
-
-                const observer = new MutationObserver(() => {
-                    processTree();
-                });
-                observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
-
-                setInterval(processTree, 1000);
-            }
-
-            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-            else start();
-        })();
 
         // ==================================================================
         // МОДУЛЬ: ПЕРЕИМЕНОВАНИЕ ПАЛЛЕТ
@@ -4509,7 +4562,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
             else start();
         })();
-    
+
     main();
 
 })();
