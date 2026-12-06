@@ -1115,7 +1115,10 @@
   {
     "name": "Б00Т36ГрафитЧР",
     "altName": "Т36ГрафитЧР",
-    "holes": 1760
+    "holes": 1760,
+    "totalAreaM": 44.86,
+    "totalEdgeM": 207.32,
+    "totalCutM": 577.16
   },
   {
     "name": "Б00Т32ВотанГрафитЗР",
@@ -1232,7 +1235,10 @@
   {
     "name": "Б00Т35МолочныйЗР",
     "altName": "Т35МолочныйЗР",
-    "holes": 1600
+    "holes": 1600,
+    "totalAreaM": 40.82,
+    "totalEdgeM": 229.74,
+    "totalCutM": 563.48
   },
   {
     "name": "Б00Т29МолочныйЗР",
@@ -1675,7 +1681,10 @@
     "name": "Е4",
     "altName": "Е4",
     "holes": 2576,
-    "totalGrooveM": 16.8
+    "totalGrooveM": 16.8,
+    "totalAreaM": 52.29,
+    "totalEdgeM": 293.45,
+    "totalCutM": 749.07
   },
   {
     "name": "СтолЛофт110*60КрафтБелыеНожки",
@@ -2740,5 +2749,13 @@
     "totalAreaM": 46.55,
     "totalEdgeM": 207.32,
     "totalCutM": 602.24
+  },
+  {
+    "name": "Б00Т30Молочный",
+    "altName": "Т30Молочный",
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
   }
 ]
