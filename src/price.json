@@ -38,7 +38,10 @@
   {
     "name": "Б00С15Белый",
     "altName": "С15Белый",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 45.81,
+    "totalEdgeM": 277.2,
+    "totalCutM": 573.58
   },
   {
     "name": "Б00С7Вотан",
