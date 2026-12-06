@@ -28,12 +28,18 @@
   {
     "name": "Б00ШК2(А)500Белый",
     "altName": "ШК2(А)500Белый",
-    "holes": 528
+    "holes": 528,
+    "totalAreaM": 25.5,
+    "totalEdgeM": 91.54,
+    "totalCutM": 286.65
   },
   {
     "name": "Б00ШК4(А)500Белый",
     "altName": "ШК4(А)500Белый",
-    "holes": 516
+    "holes": 516,
+    "totalAreaM": 27.36,
+    "totalEdgeM": 84.84,
+    "totalCutM": 246.71
   },
   {
     "name": "Б00С15Белый",
@@ -432,7 +438,10 @@
   {
     "name": "Б0061Белый",
     "altName": "А61Белый",
-    "holes": 4464
+    "holes": 4464,
+    "totalAreaM": 97.33,
+    "totalEdgeM": 398.61,
+    "totalCutM": 1181.83
   },
   {
     "name": "Б00Т50БелыйЗР",
@@ -543,7 +552,10 @@
   {
     "name": "Б00С8ЧерныйКромкаКрасная",
     "altName": "С8ЧерныйКромкаКрасная",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 28.7,
+    "totalEdgeM": 187.64,
+    "totalCutM": 332.04
   },
   {
     "name": "Б0073Белый",
@@ -727,7 +739,10 @@
   {
     "name": "Б00С8Вотан",
     "altName": "С8Вотан",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 28.7,
+    "totalEdgeM": 187.64,
+    "totalCutM": 332.04
   },
   {
     "name": "Б00Т48ВотанГрафит",
@@ -780,7 +795,10 @@
   {
     "name": "Б00С8ЧерныйКромкаБелая",
     "altName": "С8ЧерныйКромкаБелая",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 28.7,
+    "totalEdgeM": 187.64,
+    "totalCutM": 332.04
   },
   {
     "name": "СтолЛофт90*60БелыйБелыеНожки",
@@ -1490,7 +1508,10 @@
   {
     "name": "Б00ШК3Белый",
     "altName": "ШК3Белый",
-    "holes": 1300
+    "holes": 1300,
+    "totalAreaM": 107.27,
+    "totalEdgeM": 284.28,
+    "totalCutM": 829.24
   },
   {
     "name": "Б00С19Белый",
@@ -1772,7 +1793,10 @@
   {
     "name": "Б00ШК4Белый",
     "altName": "ШК4Белый",
-    "holes": 1206
+    "holes": 1206,
+    "totalAreaM": 92.25,
+    "totalEdgeM": 234.33,
+    "totalCutM": 746
   },
   {
     "name": "Б00С1Белый",
@@ -1871,7 +1895,10 @@
   {
     "name": "Б00О2БелыйЧР",
     "altName": "О2БелыйЧР",
-    "holes": 1836
+    "holes": 1836,
+    "totalAreaM": 44.96,
+    "totalEdgeM": 436.2,
+    "totalCutM": 655.49
   },
   {
     "name": "Б00О1БелыйЗР",
