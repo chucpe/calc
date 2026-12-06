@@ -340,7 +340,10 @@
   {
     "name": "Б007ДБелый",
     "altName": "А7ДБелый",
-    "holes": 2024
+    "holes": 2024,
+    "totalAreaM": 51.42,
+    "totalEdgeM": 292.82,
+    "totalCutM": 652.47
   },
   {
     "name": "Б00Т38ГрафитЗР",
