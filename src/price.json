@@ -2152,7 +2152,10 @@
   {
     "name": "Б00Т38ВотанГрафитЗР",
     "altName": "Т38ВотанГрафитЗР",
-    "holes": 1960
+    "holes": 1960,
+    "totalAreaM": 46.55,
+    "totalEdgeM": 207.32,
+    "totalCutM": 602.24
   },
   {
     "name": "Б0073Венге",
@@ -2704,5 +2707,13 @@
     "totalAreaM": 44.86,
     "totalEdgeM": 207.32,
     "totalCutM": 577.16
+  },
+  {
+    "name": "Б00Т30ВотанМолочный",
+    "altName": "Т30ВотанМолочный",
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
   }
 ]
