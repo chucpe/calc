@@ -2732,5 +2732,13 @@
     "totalAreaM": 44.35,
     "totalEdgeM": 220.18,
     "totalCutM": 562.16
+  },
+  {
+    "name": "Б00Т39ВотанГрафитЗР",
+    "altName": "Т39ВотанГрафитЗР",
+    "holes": 1840,
+    "totalAreaM": 46.55,
+    "totalEdgeM": 207.32,
+    "totalCutM": 602.24
   }
 ]
