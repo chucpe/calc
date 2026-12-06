@@ -387,7 +387,10 @@
   {
     "name": "Б0044СономаБелый",
     "altName": "А44СономаБелый",
-    "holes": 2304
+    "holes": 2304,
+    "totalAreaM": 45.35,
+    "totalEdgeM": 265.72,
+    "totalCutM": 608.53
   },
   {
     "name": "Б00Ст1Вотан",
@@ -2677,5 +2680,13 @@
     "totalAreaM": 55.16,
     "totalEdgeM": 253.88,
     "totalCutM": 837.8
+  },
+  {
+    "name": "Б00Т34ВотанМолочный ",
+    "altName": "Т34ВотанМолочный ",
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
   }
 ]
