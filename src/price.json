@@ -2069,7 +2069,10 @@
   {
     "name": "Б0021Вотан",
     "altName": "А21Вотан",
-    "holes": 2400
+    "holes": 2400,
+    "totalAreaM": 51.6,
+    "totalEdgeM": 282.76,
+    "totalCutM": 657.04
   },
   {
     "name": "Б0044Венге",
