@@ -1428,7 +1428,10 @@
   {
     "name": "Б00ШК3(А)500Белый",
     "altName": "ШК3(А)500Белый",
-    "holes": 640
+    "holes": 640,
+    "totalAreaM": 32.8,
+    "totalEdgeM": 110.82,
+    "totalCutM": 297.66
   },
   {
     "name": "Б00Ш7Сонома",
@@ -1773,12 +1776,18 @@
   {
     "name": "Б00ШК2Белый",
     "altName": "ШК2Белый",
-    "holes": 1032
+    "holes": 1032,
+    "totalAreaM": 87.56,
+    "totalEdgeM": 236.48,
+    "totalCutM": 675.02
   },
   {
     "name": "Б00ШК4Белый",
     "altName": "ШК4Белый",
-    "holes": 1206
+    "holes": 1206,
+    "totalAreaM": 92.25,
+    "totalEdgeM": 234.33,
+    "totalCutM": 746
   },
   {
     "name": "Б00С1Белый",
@@ -2779,5 +2788,45 @@
     "totalAreaM": 44.86,
     "totalEdgeM": 221.6,
     "totalCutM": 659.6
+  },
+  {
+    "name": "Б00Т45ВотанГрафитЗР",
+    "altName": "Т45ВотанГрафитЗР",
+    "holes": 2560,
+    "totalAreaM": 52.86,
+    "totalEdgeM": 164.07,
+    "totalCutM": 765.42
+  },
+  {
+    "name": "Б00Т46ВотанМолочный",
+    "altName": "Т46ВотанМолочный",
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
+  },
+  {
+    "name": "Б00Т32ВотанМолочныйЗР",
+    "altName": "Т32ВотанМолочныйЗР",
+    "holes": 1600,
+    "totalAreaM": 40.82,
+    "totalEdgeM": 229.74,
+    "totalCutM": 563.48
+  },
+  {
+    "name": "Б00Т35СономаБелыйЗР",
+    "altName": "Т35СономаБелыйЗР",
+    "holes": 1600,
+    "totalAreaM": 40.82,
+    "totalEdgeM": 229.74,
+    "totalCutM": 563.48
+  },
+  {
+    "name": "Б00Ш1Графит",
+    "altName": "Ш1Графит",
+    "holes": 1008,
+    "totalAreaM": 53.6,
+    "totalEdgeM": 194.32,
+    "totalCutM": 573.99
   }
 ]
