@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.36
+// @version      5.37
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -1692,7 +1692,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                             await new Promise(r => setTimeout(r, 100));
                         }
 
-                        if (allItems.length === 0) throw new Error('Нет данных');
+                                                if (allItems.length === 0) throw new Error('Нет данных');
 
                         console.log(`%c[e8-calc] 🏁 Сбор завершен. Всего заявок: ${allItems.length}`, 'color: #fbbf24; font-weight: bold;');
 
@@ -1701,6 +1701,70 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                             other: { dictionary: baseDictionary || {} },
                             data: { dictionary: baseDictionary || {} }
                         };
+
+                                                window.__e8InProgressPallets = [];
+                        try {
+                            let myUserId = null;
+                            try {
+                                if (token) {
+                                    const base64Url = token.replace('Bearer ', '').split('.')[1];
+                                    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                                    const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+                                    const payload = JSON.parse(jsonPayload);
+                                    myUserId = payload.sub || payload.id || payload.userId || payload.uid;
+                                }
+                            } catch (e) {}
+
+                            const inProgressRes = await new Promise((resolve) => {
+                                GM_xmlhttpRequest({
+                                    method: 'GET',
+                                    url: 'https://backoffice-e8.ffa.su/api/v1/admin/projects/1/jobs?statusId=3',
+                                    headers: { 'Accept': 'application/json', 'Authorization': token },
+                                    onload: resolve,
+                                    onerror: () => resolve(null),
+                                    timeout: 15000
+                                });
+                            });
+
+                            if (inProgressRes && inProgressRes.status === 200) {
+                                const ipJson = JSON.parse(inProgressRes.responseText);
+                                const ipItems = extractItems(ipJson) || [];
+
+                                if (ipItems.length > 0) {
+                                    const ipProducts = ipJson?.other?.dictionary?.products || [];
+                                    const ipProductMap = new Map(ipProducts.map(p => [p.id, p.label]));
+
+                                    ipItems.forEach(job => {
+                                        if (job.children) {
+                                            job.children.forEach(group => {
+                                                const label = ipProductMap.get(group.productId) || group.productId;
+                                                if (group.children) {
+                                                    group.children.forEach(wp => {
+                                                        if (wp.children) {
+                                                            wp.children.forEach(child => {
+                                                                const isMyPallet = myUserId && child.executorIds && child.executorIds.includes(myUserId);
+                                                                if (isMyPallet) {
+                                                                    window.__e8InProgressPallets.push({
+                                                                        order: job.label || 'Заявка',
+                                                                        label: label,
+                                                                        id: child.id,
+                                                                        dateText: 'В работе',
+                                                                    });
+                                                                }
+                                                            });
+                                                        }
+                                                    });
+                                                }
+                                            });
+                                        }
+                                    });
+
+                                    localStorage.setItem('e8_in_progress_pallets', JSON.stringify(window.__e8InProgressPallets));
+                                } else {
+                                    localStorage.removeItem('e8_in_progress_pallets');
+                                }
+                            }
+                        } catch (e) {}
 
                         processJobs(finalJson);
                         btn.textContent = 'Обновлено ✓';
@@ -1746,6 +1810,38 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     (filter.from != null && isNaN(filter.from)) ||
                     (filter.to != null && isNaN(filter.to)) ||
                     (filter.from != null && filter.to != null && filter.from > filter.to);
+
+                let inProgressHtml = '';
+                const ipPallets = window.__e8InProgressPallets || [];
+
+                if (ipPallets.length > 0) {
+                    let ipListHtml = '';
+
+                    ipPallets.forEach((ipData, idx) => {
+                        if (idx > 0) ipListHtml += `<div class="pal-sep"></div>`;
+
+                        const link = ipData.id
+                            ? `onclick="window.open('https://e8.ffa.su/admin/projects/1/jobs/${ipData.id}/info?back=/admin/projects/1/jobs?statusId=3', '_blank')" style="cursor:pointer;"`
+                            : '';
+
+                        ipListHtml += `
+                            <div class="pal-head" style="background: rgba(168, 85, 247, 0.1); border-left: 3px solid #a855f7; padding: 4px 8px; border-radius: 4px; margin-top: 4px;">
+                                <b>${escapeHtml(cleanLabel(ipData.label))}</b>
+                            </div>
+                            <div class="pal hover:bg-elevated/20 rounded transition-colors px-1 -mx-1" ${link}>
+                                <span class="t" style="color:#7CFC9B; font-weight:700;">В работе</span>
+                                <span class="n" style="color:#7dd3fc; font-weight:600;">${escapeHtml(cleanLabel(ipData.label))}</span>
+                            </div>
+                        `;
+                    });
+
+                    inProgressHtml = `
+                        <div class="ord" style="margin-bottom: 8px; border: 1px dashed #a855f7; padding: 6px; border-radius: 6px;">
+                            <div style="font-size: 10px; color: #a855f7; margin-bottom: 4px; font-weight: bold; text-transform: uppercase;">В работе</div>
+                            ${ipListHtml}
+                        </div>
+                    `;
+                }
 
                 let ordersHtml = '';
                 if (isInvalidDate) {
@@ -1865,8 +1961,14 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     ${unknownHtml}
                     <div class="row"><span>Количество изделий:</span><span class="val">${(totalQuantity || 0).toLocaleString('ru-RU')}</span></div>
                     <div class="row"><span>Сумма:</span><span class="val sum">${money(totalSum)}</span></div>
+                    <div style="display:flex; justify-content:flex-end; margin: 8px 0;">
+                    <button id="e8-collapse-orders" style="margin:0; padding:4px 8px; font-size:11px; background:#334155; width:auto; border-radius:4px; cursor:pointer;">Скрыть заявки</button>
+                    </div>
                     ${filterLine}
-                    <div id="e8-calc-orders" style="${ordersHtml ? '' : 'display:none;'}">${ordersHtml ? `<div class="ord">${ordersHtml}</div>` : ''}</div>
+                    <div id="e8-calc-orders" style="${ordersHtml || inProgressHtml ? '' : 'display:none;'}">
+                    ${inProgressHtml}
+                    ${ordersHtml ? `<div class="ord">${ordersHtml}</div>` : ''}
+                    </div>
                 `;
 
                 body.querySelectorAll('.ord-head, .row.clickable').forEach(head => {
@@ -1876,6 +1978,19 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                         if (detail) detail.classList.toggle('open', head.classList.toggle('open'));
                     });
                 });
+
+                          const toggleOrdersBtn = body.querySelector('#e8-collapse-orders');
+                if (toggleOrdersBtn) {
+                    toggleOrdersBtn.addEventListener('click', () => {
+                        const ordersContainer = body.querySelector('#e8-calc-orders');
+                        if (!ordersContainer) return;
+
+                        const isHidden = ordersContainer.style.display === 'none';
+                        ordersContainer.style.display = isHidden ? 'block' : 'none';
+                        toggleOrdersBtn.textContent = isHidden ? 'Скрыть заявки' : 'Показать заявки';
+                    });
+                }
+
             }
 
             loadSettings();
@@ -1930,9 +2045,17 @@ window.dispatchEvent(new Event('e8-stats-updated'));
     }
 }
 
-            function boot() {
+        function boot() {
                 ensureBox();
-                setTimeout(restoreSavedResult, 500);
+                setTimeout(() => {
+                    try {
+                        const savedIp = localStorage.getItem('e8_in_progress_pallets');
+                        if (savedIp) {
+                            window.__e8InProgressPallets = JSON.parse(savedIp);
+                        }
+                    } catch (e) {}
+                    restoreSavedResult();
+                }, 500);
             }
 
             if (document.body) boot();
