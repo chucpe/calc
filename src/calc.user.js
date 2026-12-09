@@ -1401,6 +1401,10 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     text-overflow: ellipsis;
                     white-space: nowrap;
                 }
+                button[aria-haspopup="listbox"] {
+                visibility: hidden !important;
+                pointer-events: none !important;
+                }
             `);
 
             function applyAdaptiveLayout() {
