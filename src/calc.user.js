@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.37
+// @version      5.39
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -459,38 +459,52 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
             };
 
             function attachToButton() {
-                const btn = document.getElementById('e8-calc-stats-toggle');
-                if (!btn || btn.dataset.e8StatsBound === '1') return;
-                btn.dataset.e8StatsBound = '1';
+    const btn = document.getElementById('e8-calc-stats-toggle');
+    if (!btn || btn.dataset.e8StatsBound === '1') return;
+    btn.dataset.e8StatsBound = '1';
 
-                btn.addEventListener('click', () => {
-                    const panel = ensureStatsPanel();
-                    const orders = document.getElementById('e8-calc-orders');
-                    if (!panel) return;
-                    const statsVisible = panel.style.display === 'block';
+    btn.addEventListener('click', () => {
+        const panel = ensureStatsPanel();
+        const orders = document.getElementById('e8-calc-orders');
+        if (!panel) return;
+        const statsVisible = panel.style.display === 'block';
 
-                    if (statsVisible) {
-                        panel.style.display = 'none';
-                        if (orders) orders.style.display = '';
-                        btn.textContent = 'Статистика';
-                    } else {
-                        renderStats();
-                        panel.style.display = 'block';
-                        if (orders) orders.style.display = 'none';
-                        btn.textContent = 'Статистика ✓';
+        if (statsVisible) {
+            panel.style.display = 'none';
+            if (orders) orders.style.display = '';
+            btn.textContent = 'Статистика';
+        } else {
+            renderStats();
+            panel.style.display = 'block';
+            if (orders) orders.style.display = 'none';
+            btn.textContent = 'Статистика ✓';
 
-                        const onlinePanel = document.getElementById('e8-online-panel');
-                        if (onlinePanel) onlinePanel.style.display = 'none';
-                        const onlineBtn = document.getElementById('e8-calc-online-toggle');
-                        if (onlineBtn) onlineBtn.textContent = 'Онлайн';
+            const onlinePanel = document.getElementById('e8-online-panel');
+            if (onlinePanel) onlinePanel.style.display = 'none';
+            const onlineBtn = document.getElementById('e8-calc-online-toggle');
+            if (onlineBtn) onlineBtn.textContent = 'Онлайн';
 
-                        const calPanel = document.getElementById('e8-calendar-panel');
-                        if (calPanel) calPanel.style.display = 'none';
-                        const calBtn = document.getElementById('e8-calc-calendar-toggle');
-                        if (calBtn) calBtn.textContent = 'Календарь';
-                    }
-                });
-            }
+            const calPanel = document.getElementById('e8-calendar-panel');
+            if (calPanel) calPanel.style.display = 'none';
+            const calBtn = document.getElementById('e8-calc-calendar-toggle');
+            if (calBtn) calBtn.textContent = 'Календарь';
+
+            const ordersPanel = document.getElementById('e8-orders-panel');
+            if (ordersPanel) ordersPanel.style.display = 'none';
+            const ordersBtn = document.getElementById('e8-calc-orders-toggle');
+            if (ordersBtn) ordersBtn.textContent = 'Заявки';
+
+            const datesPanel = document.getElementById('e8-calc-dates');
+            if (datesPanel) datesPanel.style.display = 'none';
+            const settingsPanel = document.getElementById('e8-calc-settings');
+            if (settingsPanel) settingsPanel.style.display = 'none';
+            const dateBtn = document.getElementById('e8-calc-toggle');
+            if (dateBtn) dateBtn.textContent = 'Считать по датам';
+            const setBtn = document.getElementById('e8-calc-settings-toggle');
+            if (setBtn) setBtn.textContent = 'Настройка';
+        }
+    });
+}
 
             function recalculateDailyStats() {
                 const res = window.__e8LastResult;
@@ -1449,17 +1463,22 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     <div id="e8-online-panel" style="display:none;"></div>
                     <div id="e8-calendar-panel" style="display:none;"></div>
                     <div id="e8-stats-panel" style="display:none;"></div>
+                    <div id="e8-orders-panel" style="display:none;"></div>
                     <button id="e8-calc-toggle">Считать по датам</button>
                     <button id="e8-calc-recalc" class="secondary">Пересчитать</button>
                     <div class="btn-row">
                         <button id="e8-calc-stats-toggle" class="secondary">Статистика</button>
                         <button id="e8-calc-settings-toggle" class="secondary">Настройка</button>
                     </div>
-                    <div class="btn-row">
+                    <div id="e8-orders-panel" style="display:none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #444;"></div>
+                                        <div class="btn-row">
                         <button id="e8-calc-online-toggle" class="secondary">Онлайн</button>
                         <button id="e8-calc-calendar-toggle" class="secondary">Календарь</button>
                     </div>
-                    <button id="e8-calc-minimize" class="secondary">Свернуть</button>
+                                        <div class="btn-row">
+                        <button id="e8-calc-orders-toggle" class="secondary">Заявки</button>
+                        <button id="e8-calc-minimize" class="secondary" style="flex: 1;">Свернуть</button>
+                    </div>
                 `;
 
                 function safeAppend() {
@@ -1491,10 +1510,14 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     document.getElementById('e8-stats-panel').style.display = 'none';
                     document.getElementById('e8-online-panel').style.display = 'none';
                     document.getElementById('e8-calendar-panel').style.display = 'none';
+                    document.getElementById('e8-orders-panel').style.display = 'none';
+
                     document.getElementById('e8-calc-online-toggle').textContent = 'Онлайн';
                     document.getElementById('e8-calc-calendar-toggle').textContent = 'Календарь';
                     document.getElementById('e8-calc-stats-toggle').textContent = 'Статистика';
                     document.getElementById('e8-calc-settings-toggle').textContent = 'Настройка';
+                    document.getElementById('e8-calc-orders-toggle').textContent = 'Заявки';
+
                     box.querySelector('#e8-calc-toggle').textContent = visible ? 'Считать по датам' : 'Считать по датам ✓';
                 });
 
@@ -1505,9 +1528,13 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     document.getElementById('e8-stats-panel').style.display = 'none';
                     document.getElementById('e8-online-panel').style.display = 'none';
                     document.getElementById('e8-calendar-panel').style.display = 'none';
+                    document.getElementById('e8-orders-panel').style.display = 'none';
+
                     document.getElementById('e8-calc-online-toggle').textContent = 'Онлайн';
                     document.getElementById('e8-calc-calendar-toggle').textContent = 'Календарь';
                     document.getElementById('e8-calc-stats-toggle').textContent = 'Статистика';
+                    document.getElementById('e8-calc-orders-toggle').textContent = 'Заявки';
+
                     box.querySelector('#e8-calc-toggle').textContent = 'Считать по датам';
                     box.querySelector('#e8-calc-settings-toggle').textContent = visible ? 'Настройка' : 'Настройка ✓';
                     if (!visible) renderStorageInfo();
@@ -1516,18 +1543,57 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 box.querySelector('#e8-calc-calendar-toggle').addEventListener('click', () => {
                     const panel = document.getElementById('e8-calendar-panel');
                     const visible = panel.style.display === 'block';
+
                     document.getElementById('e8-stats-panel').style.display = 'none';
                     document.getElementById('e8-calc-dates').style.display = 'none';
                     document.getElementById('e8-calc-settings').style.display = 'none';
                     document.getElementById('e8-online-panel').style.display = 'none';
+                    document.getElementById('e8-orders-panel').style.display = 'none';
+
                     document.getElementById('e8-calc-stats-toggle').textContent = 'Статистика';
                     document.getElementById('e8-calc-settings-toggle').textContent = 'Настройка';
                     document.getElementById('e8-calc-toggle').textContent = 'Считать по датам';
                     document.getElementById('e8-calc-online-toggle').textContent = 'Онлайн';
+                    document.getElementById('e8-calc-orders-toggle').textContent = 'Заявки';
 
-                    if (visible) { panel.style.display = 'none'; box.querySelector('#e8-calc-calendar-toggle').textContent = 'Календарь'; }
-                    else { renderCalendarPanel(); panel.style.display = 'block'; box.querySelector('#e8-calc-calendar-toggle').textContent = 'Календарь ✓'; }
+                    if (visible) {
+                        panel.style.display = 'none';
+                        box.querySelector('#e8-calc-calendar-toggle').textContent = 'Календарь';
+                    } else {
+                        renderCalendarPanel();
+                        panel.style.display = 'block';
+                        box.querySelector('#e8-calc-calendar-toggle').textContent = 'Календарь ✓';
+                    }
                 });
+
+                box.querySelector('#e8-calc-orders-toggle').addEventListener('click', () => {
+                    const panel = document.getElementById('e8-orders-panel');
+                    const visible = panel.style.display === 'block';
+
+                    datesPanel.style.display = 'none';
+                    settingsPanel.style.display = 'none';
+                    document.getElementById('e8-stats-panel').style.display = 'none';
+                    document.getElementById('e8-online-panel').style.display = 'none';
+                    document.getElementById('e8-calendar-panel').style.display = 'none';
+
+                    document.getElementById('e8-calc-stats-toggle').textContent = 'Статистика';
+                    document.getElementById('e8-calc-settings-toggle').textContent = 'Настройка';
+                    document.getElementById('e8-calc-toggle').textContent = 'Считать по датам';
+                    document.getElementById('e8-calc-online-toggle').textContent = 'Онлайн';
+                    document.getElementById('e8-calc-calendar-toggle').textContent = 'Календарь';
+
+                    if (visible) {
+                        panel.style.display = 'none';
+                        box.querySelector('#e8-calc-orders-toggle').textContent = 'Заявки';
+                    } else {
+                        panel.style.display = 'block';
+                        box.querySelector('#e8-calc-orders-toggle').textContent = 'Заявки ✓';
+                        if (window.renderOrdersPanel) {
+                            window.renderOrdersPanel();
+                        }
+                    }
+                });
+
 
                 box.querySelector('#e8-date-apply').addEventListener('click', () => {
                     const f = box.querySelector('#e8-date-from').value, t = box.querySelector('#e8-date-to').value;
@@ -2064,6 +2130,13 @@ window.dispatchEvent(new Event('e8-stats-updated'));
             window.__e8Recalculate = function() {
                 if (lastJson) processJobs(lastJson);
             };
+
+            window.calcSum = calcSum;
+            window.findParams = findParams;
+            window.loadPrice = loadPrice;
+            window.priceMap = priceMap;
+            window.cleanLabel = cleanLabel;
+
         })();
 
         // ==================================================================
@@ -2181,7 +2254,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
     const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
     const EMPLOYEES_URL = 'https://raw.githubusercontent.com/chucpe/calc/refs/heads/master/src/employees.json';
     const API_BASE = 'https://backoffice-e8.ffa.su';
-    const BLOCKED_IDS = [5118, 9999, 7149, 8960, 9462, 1337];
+    const BLOCKED_IDS = [5118, 7149, 8960, 9462, 1337];
 
     let usersCache = [], currentWorkPlanId = null, employeesMap = null;
     let isUpdatingGitHub = false;
@@ -4685,6 +4758,203 @@ window.dispatchEvent(new Event('e8-stats-updated'));
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
             else start();
         })();
+
+        // ==================================================================
+        // МОДУЛЬ ЗАЯВКИ
+        // ==================================================================
+(function () {
+    'use strict';
+
+    const ORDERS_URL = 'https://raw.githubusercontent.com/chucpe/calc/refs/heads/master/src/orders.json';
+
+    let cachedOrders = null;
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 15;
+
+    function toMskString(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (isNaN(d)) return '—';
+        const msk = new Date(d.getTime() + (3 * 60) * 60 * 1000);
+        const p = (x) => String(x).padStart(2, '0');
+        return `${p(msk.getUTCDate())}.${p(msk.getUTCMonth() + 1)}.${msk.getUTCFullYear()} ${p(msk.getUTCHours())}:${p(msk.getUTCMinutes())}`;
+    }
+
+    function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderTablePage() {
+        const panel = document.getElementById('e8-orders-panel');
+        if (!panel || !cachedOrders) return;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const targetDates = [today.getTime(), tomorrow.getTime()];
+
+        const filteredItems = cachedOrders.filter(item => {
+            if (!item.acceptedAt) return false;
+            const accDate = new Date(item.acceptedAt);
+            accDate.setHours(0, 0, 0, 0);
+            return targetDates.includes(accDate.getTime());
+        });
+
+        if (filteredItems.length === 0) {
+            panel.innerHTML = '<div style="text-align:center; color:#fbbf24; padding: 12px; font-size:11px;">Нет заявок на сегодня/завтра</div>';
+            return;
+        }
+
+        const rowsData = filteredItems.map(item => {
+            const dateStr = toMskString(item.acceptedAt).split(' ')[0];
+            const rawLabel = item.label || '';
+            let displayLabel = window.cleanLabel ? window.cleanLabel(rawLabel) : rawLabel;
+
+            const perPallet = item.perPallet || 1;
+            const pallets = item.quantity / perPallet;
+
+            const params = window.findParams ? window.findParams(rawLabel) : null;
+            let sum = 0;
+            if (params && window.calcSum) {
+                sum = window.calcSum(rawLabel, params.holes, params.grooveM, 1);
+            }
+
+            return { dateStr, rawLabel, displayLabel, perPallet, pallets, sum };
+        });
+
+        rowsData.sort((a, b) => b.sum - a.sum);
+
+        const totalPages = Math.ceil(rowsData.length / ITEMS_PER_PAGE);
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const pageItems = rowsData.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+        let html = `
+            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                <thead>
+                    <tr style="border-bottom:1px solid #444; color:#888; text-align:left;">
+                        <th style="padding:4px;">Дата</th>
+                        <th style="padding:4px;">Название</th>
+                        <th style="padding:4px; text-align:right;">Кол-во</th>
+                        <th style="padding:4px; text-align:right;">Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        let totalPallets = 0;
+        let totalSum = 0;
+
+        pageItems.forEach(row => {
+            totalPallets += row.pallets;
+            totalSum += (row.sum * row.pallets);
+
+            html += `
+                <tr style="border-bottom:1px solid #2a2a3e;">
+                    <td style="padding:4px; color:#ccc;">${row.dateStr}</td>
+                    <td style="padding:4px; color:#7dd3fc; max-width:100px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(row.rawLabel)}">${escapeHtml(row.displayLabel)}</td>
+                    <td style="padding:4px; text-align:right; color:#fff;">${row.pallets.toFixed(1).replace('.0', '')} шт.</td>
+                    <td style="padding:4px; text-align:right; color:#7CFC9B;">${Math.round(row.sum * 100) / 100} ₽</td>
+                </tr>
+            `;
+        });
+
+        html += `
+                </tbody>
+                <tfoot>
+                    <tr style="border-top:1px solid #444; font-weight:bold;">
+                        <td colspan="2" style="padding:6px 4px;">Итого:</td>
+                        <td style="padding:6px 4px; text-align:right;">${totalPallets.toFixed(1).replace('.0', '')} шт.</td>
+                        <td style="padding:6px 4px; text-align:right; color:#7CFC9B;">${Math.round(totalSum * 100) / 100} ₽</td>
+                    </tr>
+                </tfoot>
+            </table>
+        `;
+
+        if (totalPages > 1) {
+            html += `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <button id="e8-orders-prev" class="secondary" style="margin:0; width:auto; padding:2px 10px;" ${currentPage === 1 ? 'disabled' : ''}>‹ Назад</button>
+                    <span style="font-size:11px; color:#888;">Стр. ${currentPage} из ${totalPages}</span>
+                    <button id="e8-orders-next" class="secondary" style="margin:0; width:auto; padding:2px 10px;" ${currentPage === totalPages ? 'disabled' : ''}>Вперед ›</button>
+                </div>
+            `;
+        }
+
+        panel.innerHTML = html;
+
+        if (totalPages > 1) {
+            const prevBtn = panel.querySelector('#e8-orders-prev');
+            const nextBtn = panel.querySelector('#e8-orders-next');
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderTablePage();
+                    }
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderTablePage();
+                    }
+                });
+            }
+        }
+    }
+
+    window.renderOrdersPanel = async function() {
+        const panel = document.getElementById('e8-orders-panel');
+        if (!panel) return;
+
+        if (cachedOrders) {
+            currentPage = 1;
+            renderTablePage();
+            return;
+        }
+
+        panel.innerHTML = '<div style="text-align:center; color:#888; padding: 12px; font-size:11px;">Загрузка orders.json...</div>';
+
+        try {
+            const res = await new Promise((resolve) => {
+                GM_xmlhttpRequest({
+                    method: 'GET',
+                    url: ORDERS_URL + '?t=' + Date.now(),
+                    onload: resolve,
+                    onerror: () => resolve(null),
+                    timeout: 10000
+                });
+            });
+
+            if (!res || res.status !== 200) throw new Error('Ошибка загрузки файла');
+            const json = JSON.parse(res.responseText);
+            const items = json.items || [];
+
+            if (items.length === 0) {
+                panel.innerHTML = '<div style="text-align:center; color:#fbbf24; padding: 12px; font-size:11px;">Файл пуст</div>';
+                return;
+            }
+
+            if (!window.priceMap && window.loadPrice) {
+                try { await window.loadPrice(); } catch(e) {}
+            }
+
+            cachedOrders = items;
+            currentPage = 1;
+            renderTablePage();
+
+        } catch (e) {
+            console.error('[e8-orders] Ошибка:', e);
+            panel.innerHTML = `<div style="text-align:center; color:#ff5555; padding: 12px; font-size:11px;">Ошибка: ${e.message}</div>`;
+        }
+    };
+})();
 
     main();
 
