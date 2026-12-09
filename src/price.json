@@ -335,7 +335,10 @@
     "name": "Б0034Сонома",
     "altName": "А34Сонома",
     "holes": 2880,
-    "totalGrooveM": 26.64
+    "totalGrooveM": 26.64,
+    "totalAreaM": 53.48,
+    "totalEdgeM": 324.87,
+    "totalCutM": 893.24
   },
   {
     "name": "Б007ДБелый",
@@ -957,7 +960,10 @@
   {
     "name": "Б0079Белый",
     "altName": "А79Белый",
-    "holes": 2496
+    "holes": 2496,
+    "totalAreaM": 51.61,
+    "totalEdgeM": 347.52,
+    "totalCutM": 651.07
   },
   {
     "name": "Б0089Белый",
@@ -1408,7 +1414,10 @@
   {
     "name": "Б00С6Вотан",
     "altName": "С6Вотан",
-    "holes": 1470
+    "holes": 1470,
+    "totalAreaM": 30.58,
+    "totalEdgeM": 230.91,
+    "totalCutM": 442.17
   },
   {
     "name": "Б00С8Венге",
@@ -2016,7 +2025,10 @@
   {
     "name": "Б00Ш3Белый",
     "altName": "Ш3Белый",
-    "holes": 1664
+    "holes": 1664,
+    "totalAreaM": 49.85,
+    "totalEdgeM": 235.79,
+    "totalCutM": 704.2
   },
   {
     "name": "Б00С8ЧерныйКромкаСиняя",
@@ -2450,7 +2462,10 @@
   {
     "name": "Б00С14Сонома",
     "altName": "С14Сонома",
-    "holes": 2640
+    "holes": 2640,
+    "totalAreaM": 44.6,
+    "totalEdgeM": 399.48,
+    "totalCutM": 913.68
   },
   {
     "name": "Б00С14Сонома",
@@ -2465,7 +2480,10 @@
   {
     "name": "Б00Т44ВотанМолочныйЗР",
     "altName": "Т44ВотанМолочныйЗР",
-    "holes": 2560
+    "holes": 2560,
+    "totalAreaM": 52.86,
+    "totalEdgeM": 164.07,
+    "totalCutM": 765.42
   },
   {
     "name": "СтолЦарга90*60БелыйБелыеНожки",
