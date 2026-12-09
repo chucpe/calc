@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.41
+// @version      5.42
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -1401,24 +1401,8 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     text-overflow: ellipsis;
                     white-space: nowrap;
                 }
-                @media (min-width: 768px) {
-                    button[aria-haspopup="listbox"] {
-                        position: absolute !important;
-                        opacity: 0 !important;
-                        pointer-events: none !important;
-                        width: 0 !important;
-                        height: 0 !important;
-                        padding: 0 !important;
-                        margin: 0 !important;
-                        overflow: hidden !important;
-                    }
-                }
-
-                @media (max-width: 767px) {
-                    button[aria-haspopup="listbox"] {
-                        visibility: hidden !important;
-                        pointer-events: none !important;
-                    }
+                button[aria-haspopup="listbox"] {
+                display: none !important;
                 }
             `);
 
