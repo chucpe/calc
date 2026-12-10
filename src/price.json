@@ -1204,7 +1204,10 @@
   {
     "name": "Б007Вотан",
     "altName": "А7Вотан",
-    "holes": 1120
+    "holes": 1120,
+    "totalAreaM": 44.79,
+    "totalEdgeM": 258.48,
+    "totalCutM": 498.96
   },
   {
     "name": "Б00С2Белый",
@@ -1395,10 +1398,7 @@
   {
     "name": "Б0045",
     "altName": "А45",
-    "holes": 2240,
-    "totalAreaM": 51.26,
-    "totalEdgeM": 282.68,
-    "totalCutM": 724.68
+    "holes": 2240
   },
   {
     "name": "Б00Т30Белый",
@@ -2150,7 +2150,10 @@
   {
     "name": "Б00С11Графит",
     "altName": "С11Графит",
-    "holes": 954
+    "holes": 954,
+    "totalAreaM": 37.83,
+    "totalEdgeM": 282.86,
+    "totalCutM": 490.62
   },
   {
     "name": "Б00С14Графит",
@@ -2361,7 +2364,10 @@
   {
     "name": "Б004МВенге",
     "altName": "А4МВенге",
-    "holes": 1792
+    "holes": 1792,
+    "totalAreaM": 49.93,
+    "totalEdgeM": 350,
+    "totalCutM": 639.05
   },
   {
     "name": "Б004МВенге",
