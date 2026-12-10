@@ -1112,7 +1112,10 @@
     "name": "Б0034Венге",
     "altName": "А34Венге",
     "holes": 2880,
-    "totalGrooveM": 26.64
+    "totalGrooveM": 26.64,
+    "totalAreaM": 53.06,
+    "totalEdgeM": 324.87,
+    "totalCutM": 917.86
   },
   {
     "name": "Б0036Венге",
