@@ -1404,9 +1404,9 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 button[aria-haspopup="listbox"] {
                 display: none !important;
                 }
-                div[data-slot="footer"] {
+             /*   div[data-slot="footer"] {
                 display: none !important;
-                }
+                } */
             `);
 
             function applyAdaptiveLayout() {
