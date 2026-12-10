@@ -3004,5 +3004,10 @@
     "totalAreaM": 44.35,
     "totalEdgeM": 220.18,
     "totalCutM": 562.16
+  },
+  {
+    "name": "Б007ДВотан",
+    "altName": "А7ДВотан",
+    "holes": 2024
   }
 ]
