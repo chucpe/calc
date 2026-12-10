@@ -1398,7 +1398,10 @@
   {
     "name": "Б0045",
     "altName": "А45",
-    "holes": 2240
+    "holes": 2240,
+    "totalAreaM": 51.26,
+    "totalEdgeM": 282.68,
+    "totalCutM": 724.68
   },
   {
     "name": "Б00Т30Белый",
