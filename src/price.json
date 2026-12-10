@@ -779,7 +779,10 @@
   {
     "name": "Б00Ш5Белый",
     "altName": "Ш5Белый",
-    "holes": 2268
+    "holes": 2268,
+    "totalAreaM": 38.64,
+    "totalEdgeM": 291.49,
+    "totalCutM": 708.78
   },
   {
     "name": "КомпСтолЧерный-КромкаБелая",
@@ -909,7 +912,10 @@
   {
     "name": "Б00В2Сонома",
     "altName": "В2Сонома",
-    "holes": 2430
+    "holes": 2430,
+    "totalAreaM": 52.63,
+    "totalEdgeM": 722.7,
+    "totalCutM": 1154.52
   },
   {
     "name": "Б00С6Сонома",
@@ -1026,7 +1032,10 @@
   {
     "name": "Б0044Бетон",
     "altName": "А44Бетон",
-    "holes": 2304
+    "holes": 2304,
+    "totalAreaM": 45.35,
+    "totalEdgeM": 265.72,
+    "totalCutM": 608.53
   },
   {
     "name": "Б004Вотан",
@@ -1714,7 +1723,10 @@
   {
     "name": "Б00Т14(Ш14)Белый",
     "altName": "Т14(Ш14)Белый",
-    "holes": 1584
+    "holes": 1584,
+    "totalAreaM": 39.73,
+    "totalEdgeM": 166.94,
+    "totalCutM": 556.26
   },
   {
     "name": "Е4",
@@ -2182,7 +2194,10 @@
   {
     "name": "Б0083Вотан",
     "altName": "А83Вотан",
-    "holes": 3480
+    "holes": 3480,
+    "totalAreaM": 47.15,
+    "totalEdgeM": 360.2,
+    "totalCutM": 591.24
   },
   {
     "name": "Б00Т45СономаБелыйЗР",
@@ -2320,7 +2335,10 @@
   {
     "name": "Б00Т34Графит",
     "altName": "Т34Графит",
-    "holes": 1480
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
   },
   {
     "name": "Б00Т34Молочный",
@@ -2413,7 +2431,10 @@
   {
     "name": "Б00Т42БелыйЗР",
     "altName": "Т42БелыйЗР",
-    "holes": 2560
+    "holes": 2560,
+    "totalAreaM": 52.86,
+    "totalEdgeM": 164.07,
+    "totalCutM": 765.42
   },
   {
     "name": "Б00Т42БелыйЗР",
@@ -2474,7 +2495,10 @@
   {
     "name": "Б00О2ГрафитЧР",
     "altName": "О2ГрафитЧР",
-    "holes": 1836
+    "holes": 1836,
+    "totalAreaM": 44.96,
+    "totalEdgeM": 436.2,
+    "totalCutM": 655.49
   },
   {
     "name": "Б00Т34ВотанБелый",
@@ -2523,7 +2547,10 @@
   {
     "name": "Б00Т85БелыйЗР",
     "altName": "Т85БелыйЗР",
-    "holes": 2040
+    "holes": 2040,
+    "totalAreaM": 44.9,
+    "totalEdgeM": 230.71,
+    "totalCutM": 640.9
   },
   {
     "name": "КомпСтолЧерный-КромкаЗеленая",
