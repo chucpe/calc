@@ -132,7 +132,10 @@
   {
     "name": "Б00С13Графит",
     "altName": "С13Графит",
-    "holes": 1196
+    "holes": 1196,
+    "totalAreaM": 43.47,
+    "totalEdgeM": 260.22,
+    "totalCutM": 502.13
   },
   {
     "name": "Б00Т32ГрафитЗР",
@@ -2849,5 +2852,13 @@
     "totalAreaM": 53.6,
     "totalEdgeM": 194.32,
     "totalCutM": 573.99
+  },
+  {
+    "name": "Б00Т30Графит",
+    "altName": "Т30Графит",
+    "holes": 1480,
+    "totalAreaM": 44.35,
+    "totalEdgeM": 220.18,
+    "totalCutM": 562.16
   }
 ]
