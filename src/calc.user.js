@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.43
+// @version      5.44
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -1401,10 +1401,17 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     text-overflow: ellipsis;
                     white-space: nowrap;
                 }
-                button[aria-haspopup="listbox"] {
+               button[aria-haspopup="listbox"]:has(span[data-slot="leading"]) {
+               display: none !important;
+               }
+               div[data-slot="footer"] > div > div.flex.items-center.gap-x-1\\.5 {
+               display: none !important;
+               }
+
+              /*  button[aria-haspopup="listbox"] {
                 display: none !important;
                 }
-             /*   div[data-slot="footer"] {
+                div[data-slot="footer"] {
                 display: none !important;
                 } */
             `);
@@ -4965,3 +4972,49 @@ window.dispatchEvent(new Event('e8-stats-updated'));
     main();
 
 })();
+
+
+
+        // ==================================================================
+        // МОДУЛЬ: Автовыбора количество изделий
+        // ==================================================================
+
+    let isSelecting = false;
+
+    function autoSelectQuantity() {
+        if (isSelecting) return;
+
+        const allDivs = Array.from(document.querySelectorAll('div'));
+        const targetDiv = allDivs.find(div => div.textContent.trim().startsWith('Произведено'));
+        if (!targetDiv) return;
+
+        const container = targetDiv.closest('.flex-col') || targetDiv.parentElement;
+        const trigger = container ? container.querySelector('button[aria-haspopup="listbox"]') : null;
+        if (!trigger) return;
+
+        if (!trigger.textContent.includes('0 шт.')) return;
+
+        isSelecting = true;
+        trigger.click();
+
+        setTimeout(() => {
+            const listboxes = document.querySelectorAll('[role="listbox"]');
+            if (listboxes.length > 0) {
+                const activeList = listboxes[listboxes.length - 1];
+                const options = Array.from(activeList.querySelectorAll('[role="option"]'));
+
+                if (options.length > 0) {
+                    const maxOption = options[options.length - 1];
+                    maxOption.click();
+                }
+            }
+            setTimeout(() => { isSelecting = false; }, 1000);
+        }, 300);
+    }
+
+    setTimeout(() => {
+        autoSelectQuantity();
+        setTimeout(autoSelectQuantity, 2000);
+        setTimeout(autoSelectQuantity, 4000);
+    }, 2000);
+
