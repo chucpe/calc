@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.44
+// @version      5.45
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -1689,86 +1689,54 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                         if (token && /^eyJ/.test(token)) token = /^Bearer\s+/i.test(token) ? token : ('Bearer ' + token);
                         if (!token) throw new Error('Нет токена');
 
-                        const now = new Date();
-                        const currentYear = now.getFullYear();
-                        let start = new Date(2026, 8, 1);
-                        const end = new Date();
-
-                        const formatDate = (d) => {
-                            const year = d.getFullYear();
-                            const month = String(d.getMonth() + 1).padStart(2, '0');
-                            const day = String(d.getDate()).padStart(2, '0');
-                            return `${year}-${month}-${day}`;
-                        };
-
-                        const ranges = [];
-                        let currentStart = new Date(start);
-                        while (currentStart <= end) {
-                            let currentEnd = new Date(currentStart);
-                            currentEnd.setDate(currentEnd.getDate() + 9);
-                            if (currentEnd > end) currentEnd = end;
-
-                            ranges.push({
-                                startStr: formatDate(currentStart),
-                                endStr: formatDate(currentEnd)
-                            });
-
-                            currentStart.setDate(currentStart.getDate() + 10);
-                        }
-
-                        console.log(`%c[e8-calc] 🚀 Запуск параллельных запросов (всего диапазонов: ${ranges.length})`, 'color: #60a5fa; font-weight: bold;');
-
                         const allItems = [];
                         let baseDictionary = null;
+                        let currentPage = 1;
+                        let hasMore = true;
 
-                        const CONCURRENCY = 8;
-                        for (let i = 0; i < ranges.length; i += CONCURRENCY) {
-                            const chunk = ranges.slice(i, i + CONCURRENCY);
-                            const results = await Promise.all(chunk.map(range => {
-                                return new Promise((resolve) => {
-                                    GM_xmlhttpRequest({
-                                        method: 'GET',
-                                        url: `https://backoffice-e8.ffa.su/api/v1/admin/projects/1/jobs?statusId=2&page=1&take=100&startCancelDateTime=${range.startStr}&endCancelDateTime=${range.endStr}`,
-                                        headers: { 'Accept': 'application/json', 'Authorization': token },
-                                        onload: resolve, onerror: () => resolve(null), timeout: 15000
-                                    });
+                        while (hasMore) {
+                            const url = `https://backoffice-e8.ffa.su/api/v1/admin/projects/1/jobs?statusId=2&groupBy=orders&page=${currentPage}&take=100`;
+                            const res = await new Promise((resolve) => {
+                                GM_xmlhttpRequest({
+                                    method: 'GET',
+                                    url: url,
+                                    headers: { 'Accept': 'application/json', 'Authorization': token },
+                                    onload: resolve, onerror: () => resolve(null), timeout: 15000
                                 });
-                            }));
+                            });
 
-                            for (let j = 0; j < results.length; j++) {
-                                const res = results[j];
-                                const range = chunk[j];
-
-                                if (res && res.status === 200) {
-                                    try {
-                                        const json = JSON.parse(res.responseText);
-
-                                        const dict = json?.other?.dictionary || json?.data?.other?.dictionary;
-                                        if (dict && dict.products) {
-                                            if (!baseDictionary) baseDictionary = { products: [] };
-                                            const existingIds = new Set(baseDictionary.products.map(p => p.id));
-                                            for (const p of dict.products) {
-                                                if (!existingIds.has(p.id)) {
-                                                    baseDictionary.products.push(p);
-                                                    existingIds.add(p.id);
-                                                }
+                            if (res && res.status === 200) {
+                                try {
+                                    const json = JSON.parse(res.responseText);
+                                    const dict = json?.other?.dictionary || json?.data?.other?.dictionary;
+                                    if (dict && dict.products) {
+                                        if (!baseDictionary) baseDictionary = { products: [] };
+                                        const existingIds = new Set(baseDictionary.products.map(p => p.id));
+                                        for (const p of dict.products) {
+                                            if (!existingIds.has(p.id)) {
+                                                baseDictionary.products.push(p);
+                                                existingIds.add(p.id);
                                             }
                                         }
-
-                                        const items = extractItems(json) || [];
-                                        if (items.length > 0) {
-                                            for (const order of items) {
-                                                allItems.push(order);
-                                            }
-                                            console.log(`%c[e8-calc] 📅 ${range.startStr} - ${range.endStr}: +${items.length} заявок`, 'color: #a78bfa;');
-                                        }
-                                    } catch(e) {
-                                        console.error('Ошибка парсинга', e);
                                     }
+
+                                    const items = extractItems(json) || [];
+                                    allItems.push(...items);
+
+                                    if (items.length === 100) {
+                                        currentPage++;
+                                    } else {
+                                        hasMore = false;
+                                    }
+                                } catch(e) {
+                                    console.error('Ошибка парсинга', e);
+                                    hasMore = false;
                                 }
+                            } else {
+                                hasMore = false;
                             }
 
-                            await new Promise(r => setTimeout(r, 100));
+                            await new Promise(r => setTimeout(r, 150));
                         }
 
                                                 if (allItems.length === 0) throw new Error('Нет данных');
@@ -5008,13 +4976,13 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     maxOption.click();
                 }
             }
-            setTimeout(() => { isSelecting = false; }, 1000);
+            setTimeout(() => { isSelecting = false; }, 2000);
         }, 300);
     }
 
     setTimeout(() => {
         autoSelectQuantity();
-        setTimeout(autoSelectQuantity, 2000);
+        setTimeout(autoSelectQuantity, 3000);
         setTimeout(autoSelectQuantity, 4000);
     }, 2000);
 
