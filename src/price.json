@@ -119,7 +119,10 @@
   {
     "name": "Б00Ш4Белый",
     "altName": "Ш4Белый",
-    "holes": 1408
+    "holes": 1408,
+    "totalAreaM": 57.68,
+    "totalEdgeM": 329.4,
+    "totalCutM": 705.05
   },
   {
     "name": "Б00Т34Белый",
