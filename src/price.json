@@ -2130,7 +2130,10 @@
   {
     "name": "Б00Ш5Сонома",
     "altName": "Ш5Сонома",
-    "holes": 2268
+    "holes": 2268,
+    "totalAreaM": 43.23,
+    "totalEdgeM": 291.49,
+    "totalCutM": 764.64
   },
   {
     "name": "Б00С19Сонома",
@@ -3046,5 +3049,13 @@
     "totalAreaM": 46.51,
     "totalEdgeM": 293.75,
     "totalCutM": 550.57
+  },
+  {
+    "name": "Б00Т91ВотанрГрафитЗР волна",
+    "altName": "Т91ВотанрГрафитЗР волна",
+    "holes": 1980,
+    "totalAreaM": 58.86,
+    "totalEdgeM": 219.18,
+    "totalCutM": 808.32
   }
 ]
