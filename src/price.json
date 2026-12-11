@@ -76,7 +76,10 @@
   {
     "name": "Б0021Сонома",
     "altName": "А21Сонома",
-    "holes": 2400
+    "holes": 2400,
+    "totalAreaM": 51.6,
+    "totalEdgeM": 282.76,
+    "totalCutM": 657.04
   },
   {
     "name": "Б002Бетон",
