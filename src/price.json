@@ -3035,13 +3035,5 @@
     "totalAreaM": 51.42,
     "totalEdgeM": 292.82,
     "totalCutM": 652.47
-  },
-  {
-    "name": "Б005Каньон",
-    "altName": "А5Каньон",
-    "holes": 1620,
-    "totalAreaM": 46.51,
-    "totalEdgeM": 293.75,
-    "totalCutM": 550.57
   }
 ]
