@@ -337,7 +337,10 @@
   {
     "name": "Б00С8Сонома",
     "altName": "С8Сонома",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 28.7,
+    "totalEdgeM": 187.64,
+    "totalCutM": 332.04
   },
   {
     "name": "Б004МСонома",
@@ -1235,7 +1238,10 @@
   {
     "name": "Б0073Сонома",
     "altName": "А73Сонома",
-    "holes": 1088
+    "holes": 1088,
+    "totalAreaM": 51.16,
+    "totalEdgeM": 278,
+    "totalCutM": 660.03
   },
   {
     "name": "Б00С8БелыйКромкаЧерная",
@@ -1294,7 +1300,10 @@
   {
     "name": "Б004ДСонома",
     "altName": "А4ДСонома",
-    "holes": 2360
+    "holes": 2360,
+    "totalAreaM": 52.14,
+    "totalEdgeM": 339.04,
+    "totalCutM": 636.8
   },
   {
     "name": "Б0038Сонома",
@@ -3026,5 +3035,13 @@
     "totalAreaM": 51.42,
     "totalEdgeM": 292.82,
     "totalCutM": 652.47
+  },
+  {
+    "name": "Б005Каньон",
+    "altName": "А5Каньон",
+    "holes": 1620,
+    "totalAreaM": 46.51,
+    "totalEdgeM": 293.75,
+    "totalCutM": 550.57
   }
 ]
