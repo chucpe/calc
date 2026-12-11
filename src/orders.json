@@ -1,94 +1,196 @@
 {
   "items": [
     {
-      "label": "Б0083Белый",
-      "quantity": 160,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т29МолочныйЗР",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б0018Белый",
-      "quantity": 88,
-      "perPallet": 22,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т41МолочныйЗР",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б0034Венге",
-      "quantity": 72,
-      "perPallet": 36,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Ш5Белый",
+      "label": "Б00Ш5Вотан",
       "quantity": 42,
       "perPallet": 42,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
     },
     {
-      "label": "Б00Ш4Белый",
-      "quantity": 66,
-      "perPallet": 22,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
+      "label": "Б00С19Сонома",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
     },
     {
-      "label": "Б00С6Белый",
-      "quantity": 56,
-      "perPallet": 14,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б005Белый",
-      "quantity": 81,
+      "label": "Б005Вотан",
+      "quantity": 27,
       "perPallet": 27,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
     },
     {
-      "label": "Б0036Венге",
-      "quantity": 108,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б0045",
-      "quantity": 160,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б00В2Белый",
-      "quantity": 90,
-      "perPallet": 45,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т39МолочныйЗР",
-      "quantity": 60,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Ш13Белый",
-      "quantity": 60,
+      "label": "Б00Т91ВотанрГрафитЗР волна",
+      "quantity": 30,
       "perPallet": 30,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
     },
     {
-      "label": "Б00Ш10Белый",
+      "label": "Б00Ст1Вотан",
+      "quantity": 32,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "СтолЛофт110*60СономаЧерныеНожки",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С4Вотан",
+      "quantity": 16,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б0044ГрафитВотан",
+      "quantity": 64,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "СтолЛофт90*60ВотанЧерныеНожки",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б0078Вотан",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б0021Сонома",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б0078Сонома",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С8ГрафитКромкаЧерная",
+      "quantity": 12,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т38ГрафитЧР",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т81МолочныйЗР",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С6Сонома",
+      "quantity": 28,
+      "perPallet": 14,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С12Сонома",
+      "quantity": 40,
+      "perPallet": 40,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б0036Сонома",
+      "quantity": 72,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б0043СономаБелый",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б005Сонома",
+      "quantity": 54,
+      "perPallet": 27,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С8Вотан",
+      "quantity": 24,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т37МолочныйЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С11Вотан",
       "quantity": 36,
-      "perPallet": 36,
-      "acceptedAt": "2026-12-10T00:00:00.000Z"
+      "perPallet": 18,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б007ДСонома",
+      "quantity": 22,
+      "perPallet": 22,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш1Сонома",
+      "quantity": 36,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С8Сонома",
+      "quantity": 24,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б004ДСонома",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш5Сонома",
+      "quantity": 42,
+      "perPallet": 42,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С14Сонома",
+      "quantity": 30,
+      "perPallet": 30,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б0073Сонома",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т40ГрафитЧР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С1Вотан",
+      "quantity": 35,
+      "perPallet": 35,
+      "acceptedAt": "2026-12-11T00:00:00.000Z"
     }
   ]
 }
