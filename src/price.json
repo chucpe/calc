@@ -3071,5 +3071,29 @@
     "totalAreaM": 44.86,
     "totalEdgeM": 221.6,
     "totalCutM": 659.6
+  },
+  {
+    "name": "Б00Т86ГрафитЗР",
+    "altName": "Т86ГрафитЗР",
+    "holes": 2108,
+    "totalAreaM": 44.86,
+    "totalEdgeM": 221.6,
+    "totalCutM": 659.6
+  },
+  {
+    "name": "Б00Т85МолочныйЗР",
+    "altName": "Т85МолочныйЗР",
+    "holes": 2040,
+    "totalAreaM": 44.9,
+    "totalEdgeM": 230.71,
+    "totalCutM": 640.9
+  },
+  {
+    "name": "Б00Т85ГрафитЗР",
+    "altName": "Т85ГрафитЗР",
+    "holes": 2040,
+    "totalAreaM": 44.9,
+    "totalEdgeM": 230.71,
+    "totalCutM": 640.9
   }
 ]
