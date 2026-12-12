@@ -2373,7 +2373,10 @@
   {
     "name": "Б0073Венге",
     "altName": "А73Венге",
-    "holes": 1088
+    "holes": 1088,
+    "totalAreaM": 51.16,
+    "totalEdgeM": 278,
+    "totalCutM": 660.03
   },
   {
     "name": "Б00С13Вотан",
