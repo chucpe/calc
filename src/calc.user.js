@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.45
+// @version      5.46
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -4829,10 +4829,12 @@ window.dispatchEvent(new Event('e8-stats-updated'));
         let totalPallets = 0;
         let totalSum = 0;
 
-        pageItems.forEach(row => {
+        rowsData.forEach(row => {
             totalPallets += row.pallets;
             totalSum += (row.sum * row.pallets);
+        });
 
+        pageItems.forEach(row => {
             html += `
                 <tr style="border-bottom:1px solid #2a2a3e;">
                     <td style="padding:4px; color:#ccc;">${row.dateStr}</td>
@@ -4847,7 +4849,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 </tbody>
                 <tfoot>
                     <tr style="border-top:1px solid #444; font-weight:bold;">
-                        <td colspan="2" style="padding:6px 4px;">Итого:</td>
+                        <td colspan="2" style="padding:6px 4px;">Итого (всего):</td>
                         <td style="padding:6px 4px; text-align:right;">${totalPallets.toFixed(1).replace('.0', '')} шт.</td>
                         <td style="padding:6px 4px; text-align:right; color:#7CFC9B;">${Math.round(totalSum * 100) / 100} ₽</td>
                     </tr>
