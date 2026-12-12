@@ -3107,5 +3107,13 @@
     "totalAreaM": 44.9,
     "totalEdgeM": 230.71,
     "totalCutM": 640.9
+  },
+  {
+    "name": "Б00Ш12Венге",
+    "altName": "Ш12Венге",
+    "holes": 1716,
+    "totalAreaM": 60.42,
+    "totalEdgeM": 248.52,
+    "totalCutM": 752.48
   }
 ]
