@@ -242,7 +242,10 @@
   {
     "name": "Б00С14Венге",
     "altName": "С14Венге",
-    "holes": 2640
+    "holes": 2640,
+    "totalAreaM": 44.6,
+    "totalEdgeM": 399.48,
+    "totalCutM": 913.68
   },
   {
     "name": "Б00Т38ГрафитЧР",
