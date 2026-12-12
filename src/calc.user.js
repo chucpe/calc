@@ -4849,7 +4849,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 </tbody>
                 <tfoot>
                     <tr style="border-top:1px solid #444; font-weight:bold;">
-                        <td colspan="2" style="padding:6px 4px;">Итого (всего):</td>
+                        <td colspan="2" style="padding:6px 4px;">Итого:</td>
                         <td style="padding:6px 4px; text-align:right;">${totalPallets.toFixed(1).replace('.0', '')} шт.</td>
                         <td style="padding:6px 4px; text-align:right; color:#7CFC9B;">${Math.round(totalSum * 100) / 100} ₽</td>
                     </tr>
