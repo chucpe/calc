@@ -980,7 +980,10 @@
   {
     "name": "Б0079Бетон",
     "altName": "А79Бетон",
-    "holes": 2496
+    "holes": 2496,
+    "totalAreaM": 51.61,
+    "totalEdgeM": 347.52,
+    "totalCutM": 651.07
   },
   {
     "name": "Б00В2Белый",
@@ -2422,7 +2425,10 @@
   {
     "name": "Б0073Бетон",
     "altName": "А73Бетон",
-    "holes": 1088
+    "holes": 1088,
+    "totalAreaM": 51.16,
+    "totalEdgeM": 278,
+    "totalCutM": 660.03
   },
   {
     "name": "Б00О1ГрафитЧР",
