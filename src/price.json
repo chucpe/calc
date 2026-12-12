@@ -1896,7 +1896,10 @@
   {
     "name": "Б004Бетон",
     "altName": "А4Бетон",
-    "holes": 1280
+    "holes": 1280,
+    "totalAreaM": 46.13,
+    "totalEdgeM": 285.52,
+    "totalCutM": 521.04
   },
   {
     "name": "Б00Т41БелыйЧР",
