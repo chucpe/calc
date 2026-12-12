@@ -1697,7 +1697,10 @@
     "name": "Б00Ст1Белый",
     "altName": "Ст1Белый",
     "holes": 1024,
-    "totalGrooveM": 96
+    "totalGrooveM": 96,
+    "totalAreaM": 56.46,
+    "totalEdgeM": 210.1,
+    "totalCutM": 560.24
   },
   {
     "name": "Б00Т44ВотанБелыйЗР",
