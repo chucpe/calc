@@ -468,7 +468,10 @@
   {
     "name": "Б0061Белый",
     "altName": "А61Белый",
-    "holes": 4464
+    "holes": 4464,
+    "totalAreaM": 97.33,
+    "totalEdgeM": 398.61,
+    "totalCutM": 1181.83
   },
   {
     "name": "Б00Т50БелыйЗР",
@@ -660,7 +663,10 @@
   {
     "name": "Б00Т44БелыйЧР",
     "altName": "Т44БелыйЧР",
-    "holes": 2560
+    "holes": 2560,
+    "totalAreaM": 52.86,
+    "totalEdgeM": 164.07,
+    "totalCutM": 765.42
   },
   {
     "name": "Б00С3Белый",
@@ -778,7 +784,10 @@
   {
     "name": "Б00С8Вотан",
     "altName": "С8Вотан",
-    "holes": 1296
+    "holes": 1296,
+    "totalAreaM": 28.7,
+    "totalEdgeM": 187.64,
+    "totalCutM": 332.04
   },
   {
     "name": "Б00Т48ВотанГрафит",
@@ -1753,7 +1762,10 @@
   {
     "name": "Б00Ж1Графит",
     "altName": "Ж1Графит",
-    "holes": 4312
+    "holes": 4312,
+    "totalAreaM": 31.14,
+    "totalEdgeM": 395.94,
+    "totalCutM": 610.76
   },
   {
     "name": "Б00Ш10Сонома",
@@ -1832,7 +1844,10 @@
     "name": "Е1Вотан",
     "altName": "Е1Вотан",
     "holes": 2464,
-    "totalGrooveM": 39.6
+    "totalGrooveM": 39.6,
+    "totalAreaM": 74.28,
+    "totalEdgeM": 416.03,
+    "totalCutM": 1005.16
   },
   {
     "name": "Б00Т14(Ш14)Белый",
@@ -2060,7 +2075,10 @@
   {
     "name": "Б00О2БелыйЧР",
     "altName": "О2БелыйЧР",
-    "holes": 1836
+    "holes": 1836,
+    "totalAreaM": 44.96,
+    "totalEdgeM": 436.2,
+    "totalCutM": 655.49
   },
   {
     "name": "Б00О1БелыйЗР",
@@ -2477,7 +2495,10 @@
   {
     "name": "Б00О2БелыйЗР",
     "altName": "О2БелыйЗР",
-    "holes": 1836
+    "holes": 1836,
+    "totalAreaM": 44.96,
+    "totalEdgeM": 436.2,
+    "totalCutM": 655.49
   },
   {
     "name": "Б00Т34Графит",
@@ -2513,12 +2534,18 @@
   {
     "name": "Б00Т42СономаБелыйЗР",
     "altName": "Т42СономаБелыйЗР",
-    "holes": 2560
+    "holes": 2560,
+    "totalAreaM": 52.86,
+    "totalEdgeM": 164.07,
+    "totalCutM": 765.42
   },
   {
     "name": "СтолЦарга90*60КрафтБелыеНожки",
     "altName": "СтолЦарга90*60КрафтБелыеНожки",
-    "holes": 400
+    "holes": 400,
+    "totalAreaM": 31.8,
+    "totalEdgeM": 74.3,
+    "totalCutM": 308.04
   },
   {
     "name": "Б00Т42СономаБелыйЗР",
@@ -2533,7 +2560,10 @@
   {
     "name": "Б00Т42ВотанБелыйЗР",
     "altName": "Т42ВотанБелыйЗР",
-    "holes": 2560
+    "holes": 2560,
+    "totalAreaM": 52.86,
+    "totalEdgeM": 164.07,
+    "totalCutM": 765.42
   },
   {
     "name": "Б004МВенге",
