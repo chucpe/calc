@@ -3130,5 +3130,13 @@
     "totalAreaM": 60.42,
     "totalEdgeM": 248.52,
     "totalCutM": 752.48
+  },
+  {
+    "name": "Б00Т85ВотанМолочныйЗР",
+    "altName": "Т85ВотанМолочныйЗР",
+    "holes": 2040,
+    "totalAreaM": 44.9,
+    "totalEdgeM": 230.71,
+    "totalCutM": 640.9
   }
 ]
