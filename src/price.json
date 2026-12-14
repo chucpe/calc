@@ -1272,7 +1272,10 @@
   {
     "name": "Б004Сонома",
     "altName": "А4Сонома",
-    "holes": 1280
+    "holes": 1280,
+    "totalAreaM": 46.13,
+    "totalEdgeM": 285.52,
+    "totalCutM": 521.04
   },
   {
     "name": "Б0078Вотан",
