@@ -105,7 +105,10 @@
   {
     "name": "Б00Т65БелыйЗР",
     "altName": "Т65БелыйЗР",
-    "holes": 2544
+    "holes": 2544,
+    "totalAreaM": 51.56,
+    "totalEdgeM": 325.17,
+    "totalCutM": 810.79
   },
   {
     "name": "Б00Ш3Венге",
