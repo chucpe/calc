@@ -1064,7 +1064,10 @@
   {
     "name": "Б00Ш1Вотан",
     "altName": "Ш1Вотан",
-    "holes": 1008
+    "holes": 1008,
+    "totalAreaM": 53.6,
+    "totalEdgeM": 194.32,
+    "totalCutM": 573.99
   },
   {
     "name": "Б00Ш10Вотан",
