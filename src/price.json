@@ -2808,7 +2808,10 @@
     "name": "Б00С19Графит",
     "altName": "С19Графит",
     "holes": 3140,
-    "totalGrooveM": 12.4
+    "totalGrooveM": 12.4,
+    "totalAreaM": 45.11,
+    "totalEdgeM": 383.56,
+    "totalCutM": 681.36
   },
   {
     "name": "Б00Ш17Белый",
