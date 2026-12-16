@@ -740,7 +740,10 @@
   {
     "name": "Б00Ш5Вотан",
     "altName": "Ш5Вотан",
-    "holes": 2268
+    "holes": 2268,
+    "totalAreaM": 38.64,
+    "totalEdgeM": 291.49,
+    "totalCutM": 708.78
   },
   {
     "name": "СтолЛофт90*60ВотанЧерныеНожки",
@@ -937,7 +940,10 @@
   {
     "name": "Б0073Вотан",
     "altName": "А73Вотан",
-    "holes": 1088
+    "holes": 1088,
+    "totalAreaM": 51.16,
+    "totalEdgeM": 278,
+    "totalCutM": 660.03
   },
   {
     "name": "Б00С1Вотан",
