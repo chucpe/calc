@@ -1809,7 +1809,10 @@
   {
     "name": "Б007Бетон",
     "altName": "А7Бетон",
-    "holes": 1120
+    "holes": 1120,
+    "totalAreaM": 44.79,
+    "totalEdgeM": 258.48,
+    "totalCutM": 498.96
   },
   {
     "name": "Б0078ДКаньон",
@@ -3262,5 +3265,13 @@
     "totalAreaM": 52.63,
     "totalEdgeM": 722.7,
     "totalCutM": 1154.52
+  },
+  {
+    "name": "Б00Ш12Сонома",
+    "altName": "Ш12Сонома",
+    "holes": 1716,
+    "totalAreaM": 60.42,
+    "totalEdgeM": 248.52,
+    "totalCutM": 752.48
   }
 ]
