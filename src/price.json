@@ -3254,5 +3254,13 @@
     "totalAreaM": 44.9,
     "totalEdgeM": 230.71,
     "totalCutM": 640.9
+  },
+  {
+    "name": "Б00В2Графит",
+    "altName": "В2Графит",
+    "holes": 2430,
+    "totalAreaM": 52.63,
+    "totalEdgeM": 722.7,
+    "totalCutM": 1154.52
   }
 ]
