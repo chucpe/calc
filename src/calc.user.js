@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.46
+// @version      5.47
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -513,15 +513,21 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                 const allPallets = [];
                 for (const row of res.debugRows) {
                     if (!row.times) continue;
-                    for (const item of row.times) {
+                    for (let i = 0; i < row.times.length; i++) {
+                        const item = row.times[i];
                         const iso = (typeof item === 'object' && item !== null) ? item.iso : item;
                         if (!iso) continue;
-                        allPallets.push({ iso, earn: row.sum / (row.palletsInRange || 1) });
+                        const earn = (row.palletSums && row.palletSums[i] !== undefined)
+                            ? row.palletSums[i]
+                            : row.sum / (row.palletsInRange || 1);
+                        allPallets.push({ iso, earn });
                     }
                 }
+
                 if (allPallets.length === 0) return;
 
                 allPallets.sort((a, b) => new Date(a.iso).getTime() - new Date(b.iso).getTime());
+                dailyStats = {};
 
                 const newDailyStats = {};
                 for (const p of allPallets) {
@@ -735,7 +741,7 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
             let filter = { from: null, to: null };
 
             let settings = {
-                opacity: 100, rate: 0.48, tax: 13, grooveRate: 6.52, autoMinimize: false, orderFilter: '', activeCrew: null, hideOrders: true
+                opacity: 100, rate: 0.43, tax: 13, grooveRate: 6.52, autoMinimize: false, orderFilter: '', activeCrew: null, hideOrders: true
             };
 
             window.__e8Settings = settings;
@@ -767,10 +773,25 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
             }
             function saveSettings() { try { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
 
-            function calcSum(label, holes, grooveM, pallets) {
+             const RATES_SCHEDULE = [
+               { until: '2026-12-16T05:00:00+03:00', rate: 0.48 }
+                      ];
+
+            function getRateForDate(dateIso) {
+                if (!dateIso) return settings.rate;
+                const t = new Date(dateIso).getTime();
+                if (isNaN(t)) return settings.rate;
+                for (const item of RATES_SCHEDULE) {
+                    if (t < new Date(item.until).getTime()) return item.rate;
+                }
+                return settings.rate;
+            }
+
+            function calcSum(label, holes, grooveM, pallets, rateOverride) {
                 if (holes == null) return 0;
                 const safeGroove = (typeof grooveM === 'number' && isFinite(grooveM) && grooveM > 0) ? grooveM : 0;
-                const baseSum = holes * settings.rate + safeGroove * settings.grooveRate;
+                const rate = (typeof rateOverride === 'number' && rateOverride > 0) ? rateOverride : settings.rate;
+                const baseSum = holes * rate + safeGroove * settings.grooveRate;
                 return round2(baseSum * (1 - settings.tax / 100) * pallets);
             }
 
@@ -1140,13 +1161,23 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                             }
 
                             let sum = 0;
-                            for (let i = 0; i < palletsInRange; i++) {
-                                const child = childList[i] || null;
-                                const childId = child?.id || '';
-                                const execCount = Number(localStorage.getItem('e8_exec_count_' + childId)) || 1;
-                                const palletSum = calcSum(label, holes, grooveM, 1) / execCount;
+                            const palletSums = [];
+                            const palletsForSum = (from == null && to == null)
+                               ? childList.slice(0, palletsInRange)
+                               : childList.filter(c => {
+                                     const t = palletTimeMs(c);
+                                     return t != null && (from == null || t >= from) && (to == null || t <= to);
+                                          }).slice(0, palletsInRange);
+
+                            for (let i = 0; i < palletsForSum.length; i++) {
+                            const child = palletsForSum[i] || null;
+                            const childId = child?.id || '';
+                            const execCount = Number(localStorage.getItem('e8_exec_count_' + childId)) || 1;
+                            const rate = getRateForDate(child?.cancelDateTime);
+                            const palletSum = calcSum(label, holes, grooveM, 1, rate) / execCount;
+                            palletSums.push(palletSum);
                                 sum += palletSum;
-                            }
+                                      }
                             sum = round2(sum);
 
                             totalPallets += palletsInRange;
@@ -1155,10 +1186,9 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                             orderStat.sum = round2(orderStat.sum + sum);
 
                             if (window.__e8Stats && window.__e8Stats.accumulate) {
-                                const rate = window.__e8Settings ? window.__e8Settings.rate : 0.48;
                                 const tax = window.__e8Settings ? window.__e8Settings.tax : 13;
                                 const safeGroove = (typeof grooveM === 'number' && isFinite(grooveM) && grooveM > 0) ? grooveM : 0;
-                                const earnPerPallet = (holes * rate + safeGroove * (window.__e8Settings?.grooveRate || 6.52)) * (1 - tax / 100);
+                                const grooveRate = window.__e8Settings?.grooveRate || 6.52;
 
                                 const needFetch = [];
                                 for (let i = 0; i < palletsInRange; i++) {
@@ -1223,10 +1253,12 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                                     const child = childList[i] || null;
                                     const childId = child?.id || '';
                                     const execCount = Number(localStorage.getItem('e8_exec_count_' + childId)) || 1;
+                                    const rate = getRateForDate(child?.cancelDateTime);
+                                    const earnPerPallet = (holes * rate + safeGroove * grooveRate) * (1 - tax / 100);
                                     const earnPerPalletDivided = earnPerPallet / execCount;
                                     window.__e8Stats.accumulate(label, holes, earnPerPalletDivided, child?.id || null, child?.cancelDateTime || null);
-                                }
-                            }
+                                    }
+                                 }
 
                             let quantityInRange = 0;
                             for (const c of childList) {
@@ -1266,6 +1298,7 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                                 palletsInRange,
                                 firstDate: toMskString(firstDateIso),
                                 sum,
+                                palletSums,
                                 times: timesWithIds,
                                 firstDateMs: firstDateIso ? new Date(firstDateIso).getTime() : Infinity
                             });
@@ -1670,9 +1703,9 @@ window.dispatchEvent(new Event('e8-stats-updated'));
 });
 
                 box.querySelector('#e8-settings-reset').addEventListener('click', () => {
-                    settings = { opacity: 100, rate: 0.48, tax: 13, grooveRate: 6.52, autoMinimize: settings.autoMinimize, orderFilter: '', activeCrew: null, hideOrders: true };
+                    settings = { opacity: 100, rate: 0.43, tax: 13, grooveRate: 6.52, autoMinimize: settings.autoMinimize, orderFilter: '', activeCrew: null, hideOrders: true };
                     box.querySelector('#e8-op-range').value = 100; box.querySelector('#e8-op-val').textContent = '100%';
-                    box.querySelector('#e8-rate-input').value = 0.48; box.querySelector('#e8-tax-input').value = 13;
+                    box.querySelector('#e8-rate-input').value = 0.43; box.querySelector('#e8-tax-input').value = 13;
                     box.querySelector('#e8-groove-rate-input').value = 6.52;
                     box.querySelector('#e8-order-filter').value = ''; box.querySelector('#e8-automin').checked = settings.autoMinimize;
                     box.querySelector('#e8-hide-orders').checked = true;
@@ -2117,6 +2150,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
             window.loadPrice = loadPrice;
             window.priceMap = priceMap;
             window.cleanLabel = cleanLabel;
+            window.getRateForDate = getRateForDate;
 
         })();
 
@@ -4849,7 +4883,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 </tbody>
                 <tfoot>
                     <tr style="border-top:1px solid #444; font-weight:bold;">
-                        <td colspan="2" style="padding:6px 4px;">Итого:</td>
+                        <td colspan="2" style="padding:6px 4px;">Итого (всего):</td>
                         <td style="padding:6px 4px; text-align:right;">${totalPallets.toFixed(1).replace('.0', '')} шт.</td>
                         <td style="padding:6px 4px; text-align:right; color:#7CFC9B;">${Math.round(totalSum * 100) / 100} ₽</td>
                     </tr>
