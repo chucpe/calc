@@ -296,7 +296,10 @@
   {
     "name": "Б00С13Белый",
     "altName": "С13Белый",
-    "holes": 1196
+    "holes": 1196,
+    "totalAreaM": 43.47,
+    "totalEdgeM": 260.22,
+    "totalCutM": 502.13
   },
   {
     "name": "Б00Ш13Белый",
@@ -533,7 +536,10 @@
   {
     "name": "Б00В1Бетон",
     "altName": "В1Бетон",
-    "holes": 3168
+    "holes": 3168,
+    "totalAreaM": 43.92,
+    "totalEdgeM": 467.42,
+    "totalCutM": 848.73
   },
   {
     "name": "Б00С3Бетон",
@@ -569,7 +575,10 @@
   {
     "name": "Б00Ш11Венге",
     "altName": "Ш11Венге",
-    "holes": 2736
+    "holes": 2736,
+    "totalAreaM": 55.45,
+    "totalEdgeM": 336.54,
+    "totalCutM": 742.12
   },
   {
     "name": "Б004ДВенге",
@@ -1205,7 +1214,10 @@
   {
     "name": "КомпСтолЧерный-КромкаКрасная",
     "altName": "КомпСтолЧерный-КромкаКрасная",
-    "holes": 1012
+    "holes": 1012,
+    "totalAreaM": 41.64,
+    "totalEdgeM": 224.41,
+    "totalCutM": 485.59
   },
   {
     "name": "Б0034Венге",
@@ -2155,7 +2167,10 @@
   {
     "name": "Б00Ж1Венге",
     "altName": "Ж1Венге",
-    "holes": 4312
+    "holes": 4312,
+    "totalAreaM": 31.14,
+    "totalEdgeM": 395.94,
+    "totalCutM": 610.76
   },
   {
     "name": "Е1СономаБелый",
