@@ -1,166 +1,214 @@
 {
   "items": [
     {
-      "label": "Б00Ж1Графит",
-      "quantity": 28,
-      "perPallet": 28,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б0079Вотан",
-      "quantity": 24,
-      "perPallet": 24,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т55Графит ",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Ст1Вотан",
-      "quantity": 32,
-      "perPallet": 16,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б004Вотан",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б0044ГрафитВотан",
-      "quantity": 64,
-      "perPallet": 16,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б0073Вотан",
-      "quantity": 34,
-      "perPallet": 34,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т32БелыйЧР",
-      "quantity": 100,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Винтовая опора для ножек СТ1",
-      "quantity": 32,
-      "perPallet": 1,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т14(Ш14)Белый",
-      "quantity": 120,
-      "perPallet": 24,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Ш7Вотан",
-      "quantity": 24,
-      "perPallet": 24,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б0037Вотан",
-      "quantity": 28,
-      "perPallet": 28,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б004МВотан",
-      "quantity": 28,
-      "perPallet": 28,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б0078Вотан",
-      "quantity": 80,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т81ВотанГрафитЗР",
-      "quantity": 34,
-      "perPallet": 34,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Ш1Вотан",
+      "label": "Б0051Белый",
       "quantity": 36,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
+      "perPallet": 36,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
     },
     {
-      "label": "Б00Т39ВотанГрафитЗР",
-      "quantity": 40,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б0036Вотан",
-      "quantity": 72,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б007Вотан",
-      "quantity": 40,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Ш5Вотан",
-      "quantity": 42,
-      "perPallet": 42,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00С19Графит",
-      "quantity": 40,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
-    },
-    {
-      "label": "Б00Т32ВотанГрафитЗР",
+      "label": "Б00Т29МолочныйЗР",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
     },
     {
-      "label": "Ноги СТ1",
-      "quantity": 32,
+      "label": "Б00Т34Молочный",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00В1Бетон",
+      "quantity": 48,
+      "perPallet": 48,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш4Сонома",
+      "quantity": 22,
+      "perPallet": 22,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "СтолЦарга110*60СономаБелыеНожки",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б0021Графит",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш12Сонома",
+      "quantity": 22,
+      "perPallet": 22,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т81СономаБелыйЗР",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш1Сонома",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т29БелыйЧР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б007Бетон",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Ноги для стола Лофт(110*60, 90*60)Белые",
+      "quantity": 20,
       "perPallet": 1,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
     },
     {
-      "label": "Б00С4Вотан",
-      "quantity": 16,
+      "label": "М74(3) проставки к полкам",
+      "quantity": 50,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "М73 проставки к полкам",
+      "quantity": 50,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т35ГрафитЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00О1МолочныйЗР",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т40МолочныйЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б0044Бетон",
+      "quantity": 48,
       "perPallet": 16,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
     },
     {
-      "label": "Б00В2Вотан",
+      "label": "Пятачок для Стола Лофт(1шт)",
+      "quantity": 20,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т40ГрафитЧР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т38ГрафитЗР",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б0078Бетон",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б0073Белый",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00В2Графит",
       "quantity": 45,
       "perPallet": 45,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
     },
     {
-      "label": "Б005Вотан",
+      "label": "Б00С4Бетон",
+      "quantity": 64,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С3Бетон",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б005Бетон",
       "quantity": 27,
       "perPallet": 27,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
     },
     {
-      "label": "Б00С8ГрафитКромкаЧерная",
-      "quantity": 36,
-      "perPallet": 12,
-      "acceptedAt": "2026-12-16T00:00:00.000Z"
+      "label": "М2 проставки к полкам",
+      "quantity": 50,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "М73(3) проставки к полкам",
+      "quantity": 50,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т29СономаБелыйЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т34СономаБелый ",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С11Бетон",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш13Белый",
+      "quantity": 210,
+      "perPallet": 30,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "label": "М17 проставки к полкам",
+      "quantity": 50,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-17T00:00:00.000Z"
     }
   ]
 }
