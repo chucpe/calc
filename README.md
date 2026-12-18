@@ -51,11 +51,13 @@
 
 Android:
 
-Установите расширение для браузера:
+Установка:
 
-- Скачайте расширение для браузера  [Tampermonkey](https://www.tampermonkey.net/)
+- Скачайте браузер [FireFox](https://www.firefox.com/ru/)
 
-- Перейдите по ссылке для установки скрипта [Калькулятор](https://github.com/chucpe/calc/raw/refs/heads/master/src/calc.user.js)
+- В скаченном браузере Firefox, скачайте расширение для браузера  [Tampermonkey](https://www.tampermonkey.net/)
+
+- Перейдите по ссылке в установленном браузере Firefox для установки скрипта [Калькулятор](https://github.com/chucpe/calc/raw/refs/heads/master/src/calc.user.js)
 
 IOS:
 
