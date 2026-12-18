@@ -1,106 +1,148 @@
     {
   "items": [
     {
-      "label": "Б00Т30Белый",
-      "quantity": 20,
+      "label": "Б0078Белый",
+      "quantity": 100,
       "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б0078Белый",
+      "label": "Ноги для стола Лофт(110*60, 90*60)Белые",
+      "quantity": 20,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т38БелыйЗР",
       "quantity": 200,
       "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00Ш10Белый",
-      "quantity": 72,
-      "perPallet": 36,
-      "acceptedAt": "2026-12-18T00:00:00Z"
-    },
-    {
-      "label": "Б00Т31Белый",
-      "quantity": 40,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
-    },
-    {
-      "label": "Б0045",
-      "quantity": 40,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
-    },
-    {
-      "label": "Б00Ш4Белый",
-      "quantity": 88,
+      "label": "Б0018Белый",
+      "quantity": 44,
       "perPallet": 22,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00Т45БелыйЗР",
-      "quantity": 64,
+      "label": "Б00Т33БелыйЧР",
+      "quantity": 48,
+      "perPallet": 24,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т45МолочныйЗР",
+      "quantity": 32,
       "perPallet": 32,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00Т41БелыйЗР",
+      "label": "Б00С19Белый",
       "quantity": 120,
       "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00Т50БелыйЗР",
-      "quantity": 54,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-18T00:00:00Z"
-    },
-    {
-      "label": "Б00Т32БелыйЧР",
-      "quantity": 120,
+      "label": "Б00Т41МолочныйЗР",
+      "quantity": 60,
       "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00Т35БелыйЗР",
+      "label": "Б0042Белый",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т34Молочный",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Пятачок для Стола Лофт(1шт)",
+      "quantity": 20,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00С6Белый",
+      "quantity": 28,
+      "perPallet": 14,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00С8Белый",
+      "quantity": 24,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т29МолочныйЗР",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00Т29БелыйЗР",
+      "label": "СтолЛофт110*60БелыйБелыеНожки",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00С11Белый",
-      "quantity": 36,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-18T00:00:00Z"
-    },
-    {
-      "label": "Б00Т35БелыйЧР",
+      "label": "Б0021Молочный",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     },
     {
-      "label": "Б00Т65БелыйЗР",
+      "label": "Б00Т7БелыйЧР",
+      "quantity": 40,
+      "perPallet": 40,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т40БелыйЧР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т38МолочныйЗР",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т82БелыйЗР",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т44МолочныйЗР",
+      "quantity": 32,
+      "perPallet": 32,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т36МолочныйЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Т35МолочныйЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-19T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш7Молочный",
       "quantity": 24,
       "perPallet": 24,
-      "acceptedAt": "2026-12-18T00:00:00Z"
-    },
-    {
-      "label": "Б00Ш13Белый",
-      "quantity": 30,
-      "perPallet": 30,
-      "acceptedAt": "2026-12-18T00:00:00Z"
-    },
-    {
-      "label": "Б00Ш7Белый",
-      "quantity": 72,
-      "perPallet": 24,
-      "acceptedAt": "2026-12-18T00:00:00Z"
+      "acceptedAt": "2026-12-19T00:00:00Z"
     }
   ]
 }
