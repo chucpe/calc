@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.47
+// @version      5.48
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -740,8 +740,10 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
             let lastJson = null;
             let filter = { from: null, to: null };
 
-            let settings = {
-                opacity: 100, rate: 0.43, tax: 13, grooveRate: 6.52, autoMinimize: false, orderFilter: '', activeCrew: null, hideOrders: true
+             let settings = {
+                opacity: 100, rate: 0.43, tax: 13, grooveRate: 6.52, edgeRate: 3.60,
+                calcMode: 'присадка',
+                autoMinimize: false, orderFilter: '', activeCrew: null, hideOrders: true
             };
 
             window.__e8Settings = settings;
@@ -764,6 +766,8 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                         if (typeof s.rate === 'number' && s.rate > 0) settings.rate = s.rate;
                         if (typeof s.tax === 'number' && s.tax >= 0 && s.tax < 100) settings.tax = s.tax;
                         if (typeof s.grooveRate === 'number' && s.grooveRate >= 0) settings.grooveRate = s.grooveRate;
+                        if (typeof s.edgeRate === 'number' && s.edgeRate >= 0) settings.edgeRate = s.edgeRate;
+                        if (typeof s.calcMode === 'string' && (s.calcMode === 'присадка' || s.calcMode === 'кромка')) settings.calcMode = s.calcMode;
                         if (typeof s.autoMinimize === 'boolean') settings.autoMinimize = s.autoMinimize;
                         if (typeof s.orderFilter === 'string') settings.orderFilter = s.orderFilter;
                         if (s.activeCrew === 'blue' || s.activeCrew === 'purple' || s.activeCrew === 'orange' || s.activeCrew === null) settings.activeCrew = s.activeCrew;
@@ -771,6 +775,7 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                     }
                 } catch (e) {}
             }
+
             function saveSettings() { try { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
 
              const RATES_SCHEDULE = [
@@ -787,11 +792,17 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                 return settings.rate;
             }
 
-            function calcSum(label, holes, grooveM, pallets, rateOverride) {
-                if (holes == null) return 0;
+            function calcSum(label, holes, grooveM, pallets, rateOverride, edgeM) {
+                if (holes == null && edgeM == null) return 0;
                 const safeGroove = (typeof grooveM === 'number' && isFinite(grooveM) && grooveM > 0) ? grooveM : 0;
+                const safeEdge = (typeof edgeM === 'number' && isFinite(edgeM) && edgeM > 0) ? edgeM : 0;
                 const rate = (typeof rateOverride === 'number' && rateOverride > 0) ? rateOverride : settings.rate;
-                const baseSum = holes * rate + safeGroove * settings.grooveRate;
+                let baseSum;
+                if (settings.calcMode === 'кромка') {
+                    baseSum = safeEdge * settings.edgeRate;
+                } else {
+                    baseSum = (holes || 0) * rate + safeGroove * settings.grooveRate;
+                }
                 return round2(baseSum * (1 - settings.tax / 100) * pallets);
             }
 
@@ -883,11 +894,12 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                             try {
                                 const arr = JSON.parse(res.responseText);
                                 const map = new Map();
-                                 for (const it of arr) {
+                                  for (const it of arr) {
                                     if (!it || !it.name) continue;
                                     const holes = Number(it.holes) || 0;
                                     const grooveM = Number(it.totalGrooveM) || 0;
-                                    const value = { holes, grooveM };
+                                    const edgeM = Number(it.totalEdgeM) || 0;
+                                    const value = { holes, grooveM, edgeM };
                                     map.set(normalize(it.name), value);
                                     map.set(baseName(it.name), value);
                                 }
@@ -908,11 +920,12 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                 if (!v) { const b = baseName(label); v = priceMap.get(b); }
                 if (!v) { for (const [k, v2] of priceMap) { const b = baseName(label); if (b && k.startsWith(b) && b.length > 4) { v = v2; break; } } }
 
-                if (typeof v === 'number') return { holes: v, grooveM: 0 };
+                if (typeof v === 'number') return { holes: v, grooveM: 0, edgeM: 0 };
                 if (v && typeof v === 'object') {
                     const holes = Number(v.holes) || 0;
                     const grooveM = Number(v.grooveM) || 0;
-                    return { holes, grooveM: grooveM > 0 ? grooveM : 0 };
+                    const edgeM = Number(v.edgeM) || 0;
+                    return { holes, grooveM: grooveM > 0 ? grooveM : 0, edgeM: edgeM > 0 ? edgeM : 0 };
                 }
                 return null;
             }
@@ -1119,6 +1132,7 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                             const params = findParams(label);
                             const holes = params ? params.holes : null;
                             const grooveM = params ? params.grooveM : 0;
+                            const edgeM = params ? params.edgeM : 0;
                             const childList = wp.children || [];
 
                             const timesInRange = [];
@@ -1174,7 +1188,7 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                             const childId = child?.id || '';
                             const execCount = Number(localStorage.getItem('e8_exec_count_' + childId)) || 1;
                             const rate = getRateForDate(child?.cancelDateTime);
-                            const palletSum = calcSum(label, holes, grooveM, 1, rate) / execCount;
+                            const palletSum = calcSum(label, holes, grooveM, 1, rate, edgeM) / execCount;
                             palletSums.push(palletSum);
                                 sum += palletSum;
                                       }
@@ -1254,7 +1268,12 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                                     const childId = child?.id || '';
                                     const execCount = Number(localStorage.getItem('e8_exec_count_' + childId)) || 1;
                                     const rate = getRateForDate(child?.cancelDateTime);
-                                    const earnPerPallet = (holes * rate + safeGroove * grooveRate) * (1 - tax / 100);
+                                    const safeEdge = (typeof edgeM === 'number' && isFinite(edgeM) && edgeM > 0) ? edgeM : 0;
+                                    const edgeRate = window.__e8Settings?.edgeRate || 3.60;
+                                    const calcMode = window.__e8Settings?.calcMode || 'присадка';
+                                    const earnPerPallet = (calcMode === 'кромка'
+                                        ? safeEdge * edgeRate
+                                        : (holes * rate + safeGroove * grooveRate)) * (1 - tax / 100);
                                     const earnPerPalletDivided = earnPerPallet / execCount;
                                     window.__e8Stats.accumulate(label, holes, earnPerPalletDivided, child?.id || null, child?.cancelDateTime || null);
                                     }
@@ -1294,6 +1313,7 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
                                 order: order.label,
                                 label,
                                 holes,
+                                edgeM,
                                 pallets,
                                 palletsInRange,
                                 firstDate: toMskString(firstDateIso),
@@ -1495,9 +1515,15 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     <div id="e8-calc-settings">
                         <label>Прозрачность: <span id="e8-op-val">${Math.round(settings.opacity * 100)}%</span></label>
                         <input type="range" id="e8-op-range" min="5" max="100" step="1" value="${Math.round(settings.opacity * 100)}">
+                        <label>Режим расчёта:</label>
+                        <select id="e8-calc-mode" style="width:100%; box-sizing:border-box; background:#0f172a; color:#eee; border:1px solid #334155; border-radius:5px; padding:4px 6px; font:12px system-ui; color-scheme:dark;">
+                        <option value="присадка" ${settings.calcMode === 'присадка' ? 'selected' : ''}>Присадка</option>
+                        <option value="кромка" ${settings.calcMode === 'кромка' ? 'selected' : ''}>Кромка</option>
+                        </select>
                         <label>Ставка калькулятора:</label><input type="number" id="e8-rate-input" step="0.01" min="0.01" value="${settings.rate}">
                         <div class="hint">Сумма = отверстия × ставка × (1 − НДФЛ) × паллеты</div>
                         <label>Цена паза за 1п/м:</label><input type="number" id="e8-groove-rate-input" step="0.01" min="0" value="${settings.grooveRate}">
+                        <label>Цена кромки за 1п/м:</label><input type="number" id="e8-edge-rate-input" step="0.01" min="0" value="${settings.edgeRate}">
                         <label>НДФЛ, %:</label><input type="number" id="e8-tax-input" step="1" min="0" max="99" value="${settings.tax}">
                         <label>Заявки:</label><input type="text" id="e8-order-filter" placeholder="пусто = все" value="${escapeAttr(settings.orderFilter)}">
                         <label class="chk"><input type="checkbox" id="e8-automin" ${settings.autoMinimize ? 'checked' : ''}> Автоматически сворачивать после загрузки</label>
@@ -1670,9 +1696,13 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     const grRate = Number(box.querySelector('#e8-groove-rate-input').value);
                     if (Number.isFinite(grRate) && grRate >= 0) settings.grooveRate = grRate;
 
+                    const edRate = Number(box.querySelector('#e8-edge-rate-input').value);
+                    if (Number.isFinite(edRate) && edRate >= 0) settings.edgeRate = edRate;
+
                     settings.autoMinimize = box.querySelector('#e8-automin').checked;
                     settings.orderFilter = box.querySelector('#e8-order-filter').value.trim();
                     settings.hideOrders = box.querySelector('#e8-hide-orders').checked;
+                    settings.calcMode = box.querySelector('#e8-calc-mode').value;
                     saveSettings(); if (lastJson) processJobs(lastJson);
                     window.__e8Settings = settings;
                 });
@@ -1706,6 +1736,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                     settings = { opacity: 100, rate: 0.43, tax: 13, grooveRate: 6.52, autoMinimize: settings.autoMinimize, orderFilter: '', activeCrew: null, hideOrders: true };
                     box.querySelector('#e8-op-range').value = 100; box.querySelector('#e8-op-val').textContent = '100%';
                     box.querySelector('#e8-rate-input').value = 0.43; box.querySelector('#e8-tax-input').value = 13;
+                    box.querySelector('#e8-edge-rate-input').value = 3.60;
                     box.querySelector('#e8-groove-rate-input').value = 6.52;
                     box.querySelector('#e8-order-filter').value = ''; box.querySelector('#e8-automin').checked = settings.autoMinimize;
                     box.querySelector('#e8-hide-orders').checked = true;
@@ -1949,7 +1980,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                                     return new Date(isoA).getTime() - new Date(isoB).getTime();
                                 }) : [];
 
-                                    palHtml += `<div class="pal-head"><b>${escapeHtml(cleanLabel(r.label))}</b> × ${r.palletsInRange}${r.holes && r.holes !== '—' ? ` (${r.holes} отв.)` : ''} = ${money(r.sum)}</div>`;
+                                    palHtml += `<div class="pal-head"><b>${escapeHtml(cleanLabel(r.label))}</b> × ${r.palletsInRange}${settings.calcMode === 'кромка' ? (r.edgeM ? ` (${r.edgeM} п.м.)` : '') : (r.holes && r.holes !== '—' ? ` (${r.holes} отв.)` : '')} = ${money(r.sum)}</div>`;
                                 if (times.length === 0) {
                                     palHtml += `<div class="pal"><span class="t">время: —</span></div>`;
                                 } else {
@@ -1984,7 +2015,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                                         return new Date(isoA).getTime() - new Date(isoB).getTime();
                                     }) : [];
 
-                                    palHtml += `<div class="pal-head"><b>${escapeHtml(cleanLabel(r.label))}</b> × ${r.palletsInRange}${r.holes && r.holes !== '—' ? ` (${r.holes} отв.)` : ''} = ${money(r.sum)}</div>`;
+                                    palHtml += `<div class="pal-head"><b>${escapeHtml(cleanLabel(r.label))}</b> × ${r.palletsInRange}${settings.calcMode === 'кромка' ? (r.edgeM ? ` (${r.edgeM} п.м.)` : '') : (r.holes && r.holes !== '—' ? ` (${r.holes} отв.)` : '')} = ${money(r.sum)}</div>`;
                                     if (times.length === 0) {
                                         palHtml += `<div class="pal"><span class="t">время: —</span></div>`;
                                     } else {
@@ -2154,9 +2185,9 @@ window.dispatchEvent(new Event('e8-stats-updated'));
 
         })();
 
-        // ==================================================================
-        // МОДУЛЬ A. ФИОЛЕТОВЫЙ ЦВЕТ «Заявка №»
-        // ==================================================================
+        // =====================================================================
+        // МОДУЛЬ A. ФИОЛЕТОВЫЙ ЦВЕТ «Заявка №», Сумма "Зеленый цвет statusId=1"
+        // =====================================================================
         (function() {
             'use strict';
             const TARGET_SELECTOR = 'div.text-sm.font-semibold.break-all';
@@ -2216,7 +2247,16 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                                     const name = item.altName.trim();
                                     const holes = item.holes;
                                     const grooveM = (typeof item.totalGrooveM === 'number' && isFinite(item.totalGrooveM) && item.totalGrooveM > 0) ? item.totalGrooveM : 0;
-                                    const baseSum = holes * getRate() + grooveM * (window.__e8Settings?.grooveRate || 6.52);
+                                    const edgeM = (typeof item.totalEdgeM === 'number' && isFinite(item.totalEdgeM) && item.totalEdgeM > 0) ? item.totalEdgeM : 0;
+
+                                    const calcMode = window.__e8Settings?.calcMode || 'присадка';
+                                    const edgeRate = window.__e8Settings?.edgeRate ?? 3.60;
+                                    let baseSum;
+                                    if (calcMode === 'кромка') {
+                                        baseSum = edgeM * edgeRate;
+                                    } else {
+                                        baseSum = holes * getRate() + grooveM * (window.__e8Settings?.grooveRate || 6.52);
+                                    }
                                     priceByName[name] = baseSum * getTaxMultiplier();
                                 });
                                 priceLoaded = true;
@@ -2699,7 +2739,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
         })();
 
         // ==================================================================
-        // ПОДСЧЁТ КОЛИЧЕСТВА ОТВЕРСТИЙ И ЦИТАТА
+        // ПОДСЧЁТ КОЛИЧЕСТВА ОТВЕРСТИЙ, МЕТРОВ И ЦИТАТА
         // ==================================================================
         (function() {
             'use strict';
@@ -2707,25 +2747,34 @@ window.dispatchEvent(new Event('e8-stats-updated'));
             const STORAGE_KEY_SUM = 'e8_hole_counter_sum';
             const STORAGE_KEY_PALLET = 'e8_pallet_counter_sum';
             const STORAGE_KEY_GROOVE = 'e8_groove_counter_sum';
+            const STORAGE_KEY_EDGE = 'e8_edge_counter_sum';
+            let totalEdgeSum = 0;
             let totalSum = 0; let palletSum = 0; let totalGrooveSum = 0; let waitingForCharData = false;
 
             try {
                 const s = localStorage.getItem(STORAGE_KEY_SUM); if (s !== null) { const p = parseInt(s, 10); if (!isNaN(p)) totalSum = p; }
                 const p2 = localStorage.getItem(STORAGE_KEY_PALLET); if (p2 !== null) { const p = parseInt(p2, 10); if (!isNaN(p)) palletSum = p; }
                 const g = localStorage.getItem(STORAGE_KEY_GROOVE); if (g !== null) { const p = parseFloat(g); if (!isNaN(p)) totalGrooveSum = p; }
+                const e = localStorage.getItem(STORAGE_KEY_EDGE); if (e !== null) { const p = parseFloat(e); if (!isNaN(p)) totalEdgeSum = p; }
             } catch (e) {}
             function saveSum() { try { localStorage.setItem(STORAGE_KEY_SUM, String(totalSum)); } catch (e) {} }
             function savePallet() { try { localStorage.setItem(STORAGE_KEY_PALLET, String(palletSum)); } catch (e) {} }
             function saveGrooveSum() { try { localStorage.setItem(STORAGE_KEY_GROOVE, String(totalGrooveSum)); } catch (e) {} }
+            function saveEdgeSum() { try { localStorage.setItem(STORAGE_KEY_EDGE, String(totalEdgeSum)); } catch (e) {} }
 
             function createQuote() {
                 if (document.getElementById('hole-counter-quote')) return;
                 const q = document.createElement('div'); q.id = 'hole-counter-quote';
                 q.style.cssText = `position: fixed; right: 20px; bottom: 74px; z-index: 999999; background: #1e1e2e; color: #eee; border: 1px solid #444; border-radius: 8px; padding: 8px 26px 8px 12px; font: 12px/1.4 system-ui, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.5); min-width: 170px; max-width: calc(100vw - 40px); box-sizing: border-box; display: none; user-select: none;`;
-                q.innerHTML = `<span id="hole-counter-quote-close" style="position:absolute; top:4px; right:6px; cursor:pointer; opacity:.6; font-size:14px; line-height:1;" title="Закрыть">×</span><div style="display:flex; justify-content:space-between; gap:14px; color:#7CFC9B;"><span>Заработок:</span><span id="hole-counter-earnings" style="font-weight:700;">0.00</span></div><div style="display:flex; justify-content:space-between; gap:14px; margin-top:2px; color:#fbbf24;"><span>Отверстий:</span><span id="hole-counter-value" style="font-weight:700;">0</span></div><div style="display:flex; justify-content:space-between; gap:14px; margin-top:2px; color:#a78bfa;"><span>Пазы (м):</span><span id="hole-counter-groove" style="font-weight:700;">0.00</span></div><button id="hole-counter-reset" style="margin-top:8px; width:100%; cursor:pointer; background:#ef4444; color:#fff; border:0; border-radius:5px; padding:4px 8px; font:600 11px system-ui,sans-serif;">Сброс</button>`;
+                q.innerHTML = `<span id="hole-counter-quote-close" style="position:absolute; top:4px; right:6px; cursor:pointer; opacity:.6; font-size:14px; line-height:1;" title="Закрыть">×</span><div style="display:flex; justify-content:space-between; gap:14px; color:#7CFC9B;"><span>Заработок:</span><span id="hole-counter-earnings" style="font-weight:700;">0.00</span></div><div id="hole-counter-row-holes" style="display:flex; justify-content:space-between; gap:14px; margin-top:2px; color:#fbbf24;"><span>Отверстий:</span><span id="hole-counter-value" style="font-weight:700;">0</span></div>
+<div id="hole-counter-row-edge" style="display:none; justify-content:space-between; gap:14px; margin-top:2px; color:#38bdf8;"><span>Кромка (м):</span><span id="hole-counter-edge" style="font-weight:700;">0.00</span></div><div style="display:flex; justify-content:space-between; gap:14px; margin-top:2px; color:#a78bfa;"><span>Пазы (м):</span><span id="hole-counter-groove" style="font-weight:700;">0.00</span></div><button id="hole-counter-reset" style="margin-top:8px; width:100%; cursor:pointer; background:#ef4444; color:#fff; border:0; border-radius:5px; padding:4px 8px; font:600 11px system-ui,sans-serif;">Сброс</button>`;
                 document.body.appendChild(q);
                 q.querySelector('#hole-counter-quote-close').addEventListener('click', () => { q.style.display = 'none'; });
-                q.querySelector('#hole-counter-reset').addEventListener('click', () => { totalSum = 0; palletSum = 0; totalGrooveSum = 0; saveSum(); savePallet(); saveGrooveSum(); updateDisplay(); });
+                q.querySelector('#hole-counter-reset').addEventListener('click', () => {
+                    totalSum = 0; palletSum = 0; totalGrooveSum = 0; totalEdgeSum = 0;
+                    saveSum(); savePallet(); saveGrooveSum(); saveEdgeSum();
+                    updateDisplay();
+                });
                 updateDisplay();
             }
 
@@ -2733,26 +2782,43 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 const earningsSpan = document.getElementById('hole-counter-earnings');
                 const valueSpan = document.getElementById('hole-counter-value');
                 const grooveSpan = document.getElementById('hole-counter-groove');
+                const edgeSpan = document.getElementById('hole-counter-edge');
+                const holesRow = document.getElementById('hole-counter-row-holes');
+                const edgeRow = document.getElementById('hole-counter-row-edge');
 
                 const rate = window.__e8Settings?.rate ?? 0.48;
                 const tax = window.__e8Settings?.tax ?? 13;
                 const grooveRate = window.__e8Settings?.grooveRate ?? 6.52;
+                const edgeRate = window.__e8Settings?.edgeRate ?? 3.60;
+                const calcMode = window.__e8Settings?.calcMode ?? 'присадка';
 
-                const holesEarn = totalSum * rate * (1 - tax / 100);
-                const grooveEarn = totalGrooveSum * grooveRate * (1 - tax / 100);
-                const totalEarn = holesEarn + grooveEarn;
+                let totalEarn = 0;
+
+                if (calcMode === 'кромка') {
+                    const edgeEarn = totalEdgeSum * edgeRate * (1 - tax / 100);
+                    totalEarn = edgeEarn;
+                    if (edgeSpan) edgeSpan.textContent = totalEdgeSum.toFixed(2);
+                    if (holesRow) holesRow.style.display = 'none';
+                    if (edgeRow) edgeRow.style.display = 'flex';
+                } else {
+                    const holesEarn = totalSum * rate * (1 - tax / 100);
+                    const grooveEarn = totalGrooveSum * grooveRate * (1 - tax / 100);
+                    totalEarn = holesEarn + grooveEarn;
+                    if (valueSpan) valueSpan.textContent = totalSum;
+                    if (holesRow) holesRow.style.display = 'flex';
+                    if (edgeRow) edgeRow.style.display = 'none';
+                }
 
                 if (earningsSpan) earningsSpan.textContent = totalEarn.toFixed(2);
-                if (valueSpan) valueSpan.textContent = totalSum;
+
                 if (grooveSpan) {
                     grooveSpan.textContent = totalGrooveSum.toFixed(2);
                     const grooveRow = grooveSpan.parentElement;
-                if (grooveRow) {
-                    grooveRow.style.display = totalGrooveSum > 0 ? 'flex' : 'none';
+                    if (grooveRow) {
+                        grooveRow.style.display = totalGrooveSum > 0 ? 'flex' : 'none';
                     }
                 }
             }
-
             function showQuote() { const q = document.getElementById('hole-counter-quote'); if (q) q.style.display = 'block'; }
             function isRequired(item) { if (!item.category || !item.category.label) return false; return item.category.label.trim() === 'ЛДСП'; }
             function traverse(node, acc) {
@@ -2761,24 +2827,28 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 if (typeof node.totalGrooveM === 'number' && isFinite(node.totalGrooveM) && node.totalGrooveM > 0) {
                     acc.grooveM += node.totalGrooveM;
                 }
+                if (typeof node.totalEdgeM === 'number' && isFinite(node.totalEdgeM) && node.totalEdgeM > 0) {
+                    acc.edgeM += node.totalEdgeM;
+                }
                 if (typeof node.count === 'number') acc.pallets += node.count;
                 if (Array.isArray(node.children)) node.children.forEach(ch => traverse(ch, acc));
                 if (Array.isArray(node.items)) node.items.forEach(ch => traverse(ch, acc));
             }
             function processJsonData(data) {
                 if (!data) return;
-                const acc = { holes: 0, pallets: 0, grooveM: 0 };
+                const acc = { holes: 0, pallets: 0, grooveM: 0, edgeM: 0 };
                 traverse(data, acc);
 
                 if (acc.holes > 0) { totalSum += acc.holes; saveSum(); }
                 if (acc.grooveM > 0) { totalGrooveSum += acc.grooveM; saveGrooveSum(); }
                 if (acc.pallets > 0) { palletSum += acc.pallets; savePallet(); }
+                if (acc.edgeM > 0) { totalEdgeSum += acc.edgeM; saveEdgeSum(); }
 
-                if (waitingForCharData && (acc.holes > 0 || acc.pallets > 0 || acc.grooveM > 0)) {
+                if (waitingForCharData && (acc.holes > 0 || acc.pallets > 0 || acc.grooveM > 0 || acc.edgeM > 0)) {
                     updateDisplay();
                     showQuote();
                     waitingForCharData = false;
-                } else if (acc.holes > 0 || acc.pallets > 0 || acc.grooveM > 0) {
+                } else if (acc.holes > 0 || acc.pallets > 0 || acc.grooveM > 0 || acc.edgeM > 0) {
                     updateDisplay();
                 }
             }
@@ -2868,7 +2938,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
         // ==================================================================
         // МОДУЛЬ АВТО-ПОПОЛНЕНИЯ PRICE.JSON
         // ==================================================================
-        (function() {
+    (function() {
     'use strict';
     const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
 
@@ -3258,9 +3328,9 @@ window.dispatchEvent(new Event('e8-stats-updated'));
         };
     }
 })();
-        // ==================================================================
+        // =============================================================================
         // МОДУЛЬ: ОТВЕРСТИЯ ИЗ PRICE.JSON И СУММА
-        // ==================================================================
+        // =============================================================================
         (function() {
             'use strict';
             const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
@@ -3284,7 +3354,8 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                                     if (item && item.name && typeof item.holes === 'number') {
                                         const value = {
                                             holes: Number(item.holes) || 0,
-                                            grooveM: (typeof item.totalGrooveM === 'number' && isFinite(item.totalGrooveM) && item.totalGrooveM > 0) ? item.totalGrooveM : 0
+                                            grooveM: (typeof item.totalGrooveM === 'number' && isFinite(item.totalGrooveM) && item.totalGrooveM > 0) ? item.totalGrooveM : 0,
+                                            edgeM: (typeof item.totalEdgeM === 'number' && isFinite(item.totalEdgeM) && item.totalEdgeM > 0) ? item.totalEdgeM : 0
                                         };
                                         priceMap.set(normalize(item.name), value);
                                         priceMap.set(baseName(item.name), value);
@@ -3316,13 +3387,22 @@ window.dispatchEvent(new Event('e8-stats-updated'));
 
             function calculateSum(params) {
                 if (!params) return null;
-                const rate = window.__e8Settings ? window.__e8Settings.rate : 0.48;
+                const rate = window.__e8Settings ? window.__e8Settings.rate : 0.43;
                 const tax = window.__e8Settings ? window.__e8Settings.tax : 13;
                 const grooveRate = window.__e8Settings ? (window.__e8Settings.grooveRate ?? 6.52) : 6.52;
+                const edgeRate = window.__e8Settings ? (window.__e8Settings.edgeRate ?? 3.60) : 3.60;
+                const calcMode = window.__e8Settings ? (window.__e8Settings.calcMode || 'присадка') : 'присадка';
 
                 const holes = params.holes || 0;
                 const grooveM = params.grooveM || 0;
-                const baseSum = holes * rate + grooveM * grooveRate;
+                const edgeM = params.edgeM || 0;
+
+                let baseSum;
+                if (calcMode === 'кромка') {
+                    baseSum = edgeM * edgeRate;
+                } else {
+                    baseSum = holes * rate + grooveM * grooveRate;
+                }
                 return (baseSum * (1 - tax / 100)).toFixed(2);
             }
 
@@ -3341,16 +3421,22 @@ window.dispatchEvent(new Event('e8-stats-updated'));
 
                 const holes = params ? params.holes : null;
                 const grooveM = params ? params.grooveM : 0;
+                const edgeM = params ? params.edgeM : 0;
+                const calcMode = window.__e8Settings ? (window.__e8Settings.calcMode || 'присадка') : 'присадка';
 
                 const l1 = document.createElement('div');
                 l1.className = 'text-sm text-muted';
-                l1.textContent = 'Количество отверстий';
+                l1.textContent = calcMode === 'кромка' ? 'Кромка (м)' : 'Количество отверстий';
 
                 const v1 = document.createElement('div');
                 v1.className = 'flex items-center justify-end text-right text-sm wrap-break-word break-all whitespace-pre-wrap';
                 v1.style.color = '#60a5fa';
                 v1.style.fontWeight = 'bold';
-                v1.textContent = holes === null ? 'Нет в прайсе' : holes;
+                if (calcMode === 'кромка') {
+                    v1.textContent = edgeM === 0 ? 'Нет в прайсе' : edgeM.toFixed(2);
+                } else {
+                    v1.textContent = holes === null ? 'Нет в прайсе' : holes;
+                }
 
                 const l2 = document.createElement('div');
                 l2.className = 'text-sm text-muted';
@@ -3371,7 +3457,7 @@ window.dispatchEvent(new Event('e8-stats-updated'));
                 wrapper.appendChild(l2);
                 wrapper.appendChild(v2);
 
-                if (grooveM > 0) {
+                if (calcMode !== 'кромка' && grooveM > 0) {
                     const l3 = document.createElement('div');
                     l3.className = 'text-sm text-muted';
                     l3.textContent = 'Пазы (м)';
@@ -4832,7 +4918,8 @@ window.dispatchEvent(new Event('e8-stats-updated'));
             const params = window.findParams ? window.findParams(rawLabel) : null;
             let sum = 0;
             if (params && window.calcSum) {
-                sum = window.calcSum(rawLabel, params.holes, params.grooveM, 1);
+                const rate = window.getRateForDate ? window.getRateForDate(item.acceptedAt) : 0.43;
+                sum = window.calcSum(rawLabel, params.holes, params.grooveM, 1, rate, params.edgeM);
             }
 
             return { dateStr, rawLabel, displayLabel, perPallet, pallets, sum };
