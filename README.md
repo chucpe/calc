@@ -55,7 +55,7 @@ Android:
 
 - Скачайте браузер [FireFox](https://www.firefox.com/ru/)
 
-- В скаченном браузере Firefox, скачайте расширение для браузера  [Tampermonkey](https://www.tampermonkey.net/)
+- В браузере Firefox, установите расширение для браузера  [Tampermonkey](https://www.tampermonkey.net/index.php?browser=firefox)
 
 - Перейдите по ссылке в установленном браузере Firefox для установки скрипта [Калькулятор](https://github.com/chucpe/calc/raw/refs/heads/master/src/calc.user.js)
 
