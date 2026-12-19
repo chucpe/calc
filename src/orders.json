@@ -73,18 +73,6 @@
       "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Винтовая опора для ножек СТ1",
-      "quantity": 32,
-      "perPallet": 1,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Пятачок для Стола Лофт(1шт)",
-      "quantity": 20,
-      "perPallet": 1,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
       "label": "Б00С11Вотан",
       "quantity": 18,
       "perPallet": 18,
@@ -100,12 +88,6 @@
       "label": "Б00Т34ВотанГрафит ",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Винтовая опора для ножек СТ1",
-      "quantity": 32,
-      "perPallet": 1,
       "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
@@ -127,21 +109,9 @@
       "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Ноги СТ1",
-      "quantity": 32,
-      "perPallet": 1,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
       "label": "Б00Ш5Вотан",
       "quantity": 84,
       "perPallet": 42,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Ноги СТ1",
-      "quantity": 32,
-      "perPallet": 1,
       "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
