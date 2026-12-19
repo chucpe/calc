@@ -2218,10 +2218,7 @@
   {
     "name": "Б0021Молочный",
     "altName": "А21Молочный",
-    "holes": 2400,
-    "totalAreaM": 51.6,
-    "totalEdgeM": 282.76,
-    "totalCutM": 657.04
+    "holes": 2400
   },
   {
     "name": "Б00С4Венге",
@@ -3456,5 +3453,13 @@
     "totalAreaM": 40.82,
     "totalEdgeM": 229.74,
     "totalCutM": 563.48
+  },
+  {
+    "name": "Б00Т82БелыйЗР",
+    "altName": "Т82БелыйЗР",
+    "holes": 2108,
+    "totalAreaM": 44.86,
+    "totalEdgeM": 221.6,
+    "totalCutM": 659.6
   }
 ]
