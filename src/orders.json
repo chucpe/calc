@@ -1,148 +1,178 @@
     {
   "items": [
     {
-      "label": "Б0078Белый",
-      "quantity": 100,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
-    },
-    {
-      "label": "Ноги для стола Лофт(110*60, 90*60)Белые",
+      "label": "Пятачок для Стола Лофт(1шт)",
       "quantity": 20,
       "perPallet": 1,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б00Т36БелыйЗР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б0083ЧерныйВотан",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
       "label": "Б00Т38БелыйЗР",
       "quantity": 200,
       "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б0018Белый",
-      "quantity": 44,
+      "label": "Б007ДВотан",
+      "quantity": 22,
       "perPallet": 22,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00Т33БелыйЧР",
-      "quantity": 48,
-      "perPallet": 24,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "label": "Ноги для стола Лофт(110*60, 90*60)Черные",
+      "quantity": 20,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00Т45МолочныйЗР",
+      "label": "Б00Ст1Вотан",
       "quantity": 32,
-      "perPallet": 32,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "perPallet": 16,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00С19Белый",
-      "quantity": 120,
+      "label": "Ноги для стола Лофт(110*60, 90*60)Черные",
+      "quantity": 20,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "СтолЦарга90*60ВотанЧерныеНожки",
+      "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00Т41МолочныйЗР",
-      "quantity": 60,
+      "label": "Б00С4Вотан",
+      "quantity": 16,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б007Вотан",
+      "quantity": 100,
       "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б0042Белый",
+      "label": "Б0036Вотан",
+      "quantity": 72,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б00Т81ВотанГрафитЗР",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б00Ст1Белый",
+      "quantity": 32,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б0038Белый",
       "quantity": 40,
       "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00Т34Молочный",
-      "quantity": 40,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "label": "Винтовая опора для ножек СТ1",
+      "quantity": 32,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
       "label": "Пятачок для Стола Лофт(1шт)",
       "quantity": 20,
       "perPallet": 1,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00С6Белый",
-      "quantity": 28,
-      "perPallet": 14,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "label": "Б00С11Вотан",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00С8Белый",
-      "quantity": 24,
-      "perPallet": 12,
-      "acceptedAt": "2026-12-19T00:00:00Z"
-    },
-    {
-      "label": "Б00Т29МолочныйЗР",
+      "label": "Б00Т38ВотанГрафитЗР",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "СтолЛофт110*60БелыйБелыеНожки",
+      "label": "Б00Т34ВотанГрафит ",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б0021Молочный",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
-    },
-    {
-      "label": "Б00Т7БелыйЧР",
-      "quantity": 40,
-      "perPallet": 40,
-      "acceptedAt": "2026-12-19T00:00:00Z"
-    },
-    {
-      "label": "Б00Т40БелыйЧР",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
-    },
-    {
-      "label": "Б00Т38МолочныйЗР",
-      "quantity": 60,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
-    },
-    {
-      "label": "Б00Т82БелыйЗР",
-      "quantity": 34,
-      "perPallet": 34,
-      "acceptedAt": "2026-12-19T00:00:00Z"
-    },
-    {
-      "label": "Б00Т44МолочныйЗР",
+      "label": "Винтовая опора для ножек СТ1",
       "quantity": 32,
-      "perPallet": 32,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "perPallet": 1,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00Т36МолочныйЗР",
+      "label": "Б00Т37БелыйЗР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б00Т39БелыйЧР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "СтолЛофт90*60ВотанЧерныеНожки",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00Т35МолочныйЗР",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "label": "Ноги СТ1",
+      "quantity": 32,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     },
     {
-      "label": "Б00Ш7Молочный",
-      "quantity": 24,
-      "perPallet": 24,
-      "acceptedAt": "2026-12-19T00:00:00Z"
+      "label": "Б00Ш5Вотан",
+      "quantity": 84,
+      "perPallet": 42,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Ноги СТ1",
+      "quantity": 32,
+      "perPallet": 1,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш5Белый",
+      "quantity": 126,
+      "perPallet": 42,
+      "acceptedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "label": "Б005Белый",
+      "quantity": 81,
+      "perPallet": 27,
+      "acceptedAt": "2026-12-20T00:00:00Z"
     }
   ]
 }
