@@ -3492,5 +3492,13 @@
     "totalAreaM": 46.55,
     "totalEdgeM": 207.32,
     "totalCutM": 602.24
+  },
+  {
+    "name": "Б00Ш8Венге",
+    "altName": "Ш8Венге",
+    "holes": 2160,
+    "totalAreaM": 55.24,
+    "totalEdgeM": 255.91,
+    "totalCutM": 748.83
   }
 ]
