@@ -2699,7 +2699,10 @@
   {
     "name": "Б00С11Сонома",
     "altName": "С11Сонома",
-    "holes": 954
+    "holes": 954,
+    "totalAreaM": 37.83,
+    "totalEdgeM": 282.86,
+    "totalCutM": 490.62
   },
   {
     "name": "Б00Т34Молочный",
