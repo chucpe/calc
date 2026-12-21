@@ -1,130 +1,142 @@
     {
   "items": [
     {
-      "label": "Б00Т36БелыйЗР",
+      "label": "Б00С8Сонома",
+      "quantity": 12,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б00Т40ГрафитЧР",
       "quantity": 40,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б0083ЧерныйВотан",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "label": "Б005Сонома",
+      "quantity": 27,
+      "perPallet": 27,
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Т38БелыйЗР",
+      "label": "Б00Т34Белый",
       "quantity": 200,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б007ДВотан",
-      "quantity": 22,
-      "perPallet": 22,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "label": "Б00Ш7Сонома",
+      "quantity": 24,
+      "perPallet": 24,
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Ст1Вотан",
-      "quantity": 32,
-      "perPallet": 16,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "СтолЦарга90*60ВотанЧерныеНожки",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Б00С4Вотан",
-      "quantity": 16,
-      "perPallet": 16,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Б007Вотан",
-      "quantity": 100,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Б0036Вотан",
-      "quantity": 72,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Б00Т81ВотанГрафитЗР",
+      "label": "Б00Т82ГрафитЗР",
       "quantity": 34,
       "perPallet": 34,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Ст1Белый",
-      "quantity": 32,
-      "perPallet": 16,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "label": "Б00С13Венге",
+      "quantity": 26,
+      "perPallet": 26,
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б0038Белый",
-      "quantity": 40,
+      "label": "Б00Т34Графит",
+      "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00С11Вотан",
+      "label": "Б0021Сонома",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш1Сонома",
       "quantity": 18,
       "perPallet": 18,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Т38ВотанГрафитЗР",
+      "label": "Б00С11Сонома",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш10Сонома",
+      "quantity": 36,
+      "perPallet": 36,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б00Т39ГрафитЗР",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Т34ВотанГрафит ",
+      "label": "Б00Т38ГрафитЧР",
       "quantity": 20,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Т37БелыйЗР",
+      "label": "Б00С4Венге",
+      "quantity": 64,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б0083ЧерныйВенге",
+      "quantity": 80,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б00Т34СономаБелый ",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б00Т29СономаБелыйЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б00В1Венге",
+      "quantity": 96,
+      "perPallet": 48,
+      "acceptedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "label": "Б0078Сонома",
       "quantity": 40,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Т39БелыйЧР",
-      "quantity": 40,
+      "label": "Б0083Белый",
+      "quantity": 100,
       "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "СтолЛофт90*60ВотанЧерныеНожки",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "label": "Б0036Венге",
+      "quantity": 72,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-21T00:00:00Z"
     },
     {
-      "label": "Б00Ш5Вотан",
-      "quantity": 84,
-      "perPallet": 42,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Б00Ш5Белый",
-      "quantity": 126,
-      "perPallet": 42,
-      "acceptedAt": "2026-12-20T00:00:00Z"
-    },
-    {
-      "label": "Б005Белый",
-      "quantity": 81,
-      "perPallet": 27,
-      "acceptedAt": "2026-12-20T00:00:00Z"
+      "label": "Б0044СономаБелый",
+      "quantity": 16,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-21T00:00:00Z"
     }
   ]
 }
