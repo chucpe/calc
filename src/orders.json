@@ -1,15 +1,99 @@
     {
   "items": [
     {
-      "label": "Б004Белый",
-      "quantity": 20,
+      "label": "Б00Т34Белый",
+      "quantity": 300,
       "perPallet": 20,
-      "acceptedAt": "2026-12-22T00:00:00Z"
+      "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
-      "label": "Б007Белый",
-      "quantity": 220,
+      "label": "Б00Ш15Белый",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00О2БелыйЗР",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б0073Белый",
+      "quantity": 68,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00С8БелыйКромкаЧерная",
+      "quantity": 12,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б007ДБелый",
+      "quantity": 22,
+      "perPallet": 22,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б0083Белый",
+      "quantity": 160,
       "perPallet": 20,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б0044Белый",
+      "quantity": 16,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00Т6БелыйЗР",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00С19Белый",
+      "quantity": 80,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш1Белый",
+      "quantity": 72,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00Т31Белый",
+      "quantity": 120,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б004Белый",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б0042Белый",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш7Белый",
+      "quantity": 48,
+      "perPallet": 24,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б00С11Белый",
+      "quantity": 108,
+      "perPallet": 18,
       "acceptedAt": "2026-12-22T00:00:00Z"
     },
     {
@@ -19,8 +103,14 @@
       "acceptedAt": "2026-12-22T00:00:00Z"
     },
     {
-      "label": "Б00Т31Белый",
-      "quantity": 60,
+      "label": "Б0078Белый",
+      "quantity": 80,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-22T00:00:00Z"
+    },
+    {
+      "label": "Б004Белый",
+      "quantity": 20,
       "perPallet": 20,
       "acceptedAt": "2026-12-22T00:00:00Z"
     },
@@ -37,19 +127,19 @@
       "acceptedAt": "2026-12-22T00:00:00Z"
     },
     {
-      "label": "Б0078Белый",
-      "quantity": 80,
+      "label": "Б00Т34Белый",
+      "quantity": 60,
       "perPallet": 20,
       "acceptedAt": "2026-12-22T00:00:00Z"
     },
     {
-      "label": "Б00С11Белый",
-      "quantity": 108,
-      "perPallet": 18,
+      "label": "Б007Белый",
+      "quantity": 220,
+      "perPallet": 20,
       "acceptedAt": "2026-12-22T00:00:00Z"
     },
     {
-      "label": "Б00Т34Белый",
+      "label": "Б00Т31Белый",
       "quantity": 60,
       "perPallet": 20,
       "acceptedAt": "2026-12-22T00:00:00Z"
