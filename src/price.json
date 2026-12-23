@@ -3500,5 +3500,13 @@
     "totalAreaM": 55.24,
     "totalEdgeM": 255.91,
     "totalCutM": 748.83
+  },
+  {
+    "name": "Б00Т6БелыйЗР",
+    "altName": "Т6БелыйЗР",
+    "holes": 3740,
+    "totalAreaM": 49.16,
+    "totalEdgeM": 256.43,
+    "totalCutM": 788.74
   }
 ]
