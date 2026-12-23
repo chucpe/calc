@@ -1,15 +1,111 @@
     {
   "items": [
     {
-      "label": "Б00Т34Белый",
-      "quantity": 300,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-23T00:00:00Z"
-    },
-    {
-      "label": "Б00Ш15Белый",
+      "label": "Б00Т81БелыйЧР",
       "quantity": 34,
       "perPallet": 34,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00В2Бетон",
+      "quantity": 45,
+      "perPallet": 45,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б004Бетон",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б005Бетон",
+      "quantity": 27,
+      "perPallet": 27,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00С11Бетон",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б0038Белый",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б0044Бетон",
+      "quantity": 48,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Т7БелыйЧР",
+      "quantity": 40,
+      "perPallet": 40,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00В2Белый",
+      "quantity": 90,
+      "perPallet": 45,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш3Белый",
+      "quantity": 32,
+      "perPallet": 32,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Т39БелыйЗР",
+      "quantity": 80,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш7Белый",
+      "quantity": 24,
+      "perPallet": 24,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Т38БелыйЧР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "СтолЦарга110*60БелыйБелыеНожки",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Т38БелыйЗР",
+      "quantity": 400,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00С14Белый",
+      "quantity": 30,
+      "perPallet": 30,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Ж1Белый",
+      "quantity": 56,
+      "perPallet": 28,
+      "acceptedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "label": "Б00Ш7Белый",
+      "quantity": 48,
+      "perPallet": 24,
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
@@ -19,21 +115,15 @@
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
-      "label": "Б0073Белый",
-      "quantity": 68,
-      "perPallet": 34,
+      "label": "Б004Белый",
+      "quantity": 60,
+      "perPallet": 20,
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
       "label": "Б00С8БелыйКромкаЧерная",
       "quantity": 12,
       "perPallet": 12,
-      "acceptedAt": "2026-12-23T00:00:00Z"
-    },
-    {
-      "label": "Б007ДБелый",
-      "quantity": 22,
-      "perPallet": 22,
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
@@ -49,8 +139,20 @@
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
-      "label": "Б00Т6БелыйЗР",
+      "label": "Б00Ш15Белый",
       "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б0042Белый",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-23T00:00:00Z"
+    },
+    {
+      "label": "Б0073Белый",
+      "quantity": 68,
       "perPallet": 34,
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
@@ -61,88 +163,34 @@
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
-      "label": "Б00Ш1Белый",
-      "quantity": 72,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-23T00:00:00Z"
-    },
-    {
       "label": "Б00Т31Белый",
       "quantity": 120,
       "perPallet": 20,
       "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
-      "label": "Б004Белый",
-      "quantity": 60,
-      "perPallet": 20,
+      "label": "Б00Т6БелыйЗР",
+      "quantity": 34,
+      "perPallet": 34,
       "acceptedAt": "2026-12-23T00:00:00Z"
-    },
-    {
-      "label": "Б0042Белый",
-      "quantity": 40,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-23T00:00:00Z"
-    },
-    {
-      "label": "Б00Ш7Белый",
-      "quantity": 48,
-      "perPallet": 24,
-      "acceptedAt": "2026-12-23T00:00:00Z"
-    },
-    {
-      "label": "Б00С11Белый",
-      "quantity": 108,
-      "perPallet": 18,
-      "acceptedAt": "2026-12-22T00:00:00Z"
-    },
-    {
-      "label": "Б00С8Белый",
-      "quantity": 168,
-      "perPallet": 12,
-      "acceptedAt": "2026-12-22T00:00:00Z"
-    },
-    {
-      "label": "Б0078Белый",
-      "quantity": 80,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-22T00:00:00Z"
-    },
-    {
-      "label": "Б004Белый",
-      "quantity": 20,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-22T00:00:00Z"
-    },
-    {
-      "label": "Б00С6Белый",
-      "quantity": 28,
-      "perPallet": 14,
-      "acceptedAt": "2026-12-22T00:00:00Z"
-    },
-    {
-      "label": "Б00Т38БелыйЗР",
-      "quantity": 300,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-22T00:00:00Z"
     },
     {
       "label": "Б00Т34Белый",
-      "quantity": 60,
+      "quantity": 300,
       "perPallet": 20,
-      "acceptedAt": "2026-12-22T00:00:00Z"
+      "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
-      "label": "Б007Белый",
-      "quantity": 220,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-22T00:00:00Z"
+      "label": "Б00Ш1Белый",
+      "quantity": 72,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-23T00:00:00Z"
     },
     {
-      "label": "Б00Т31Белый",
-      "quantity": 60,
-      "perPallet": 20,
-      "acceptedAt": "2026-12-22T00:00:00Z"
+      "label": "Б007ДБелый",
+      "quantity": 22,
+      "perPallet": 22,
+      "acceptedAt": "2026-12-23T00:00:00Z"
     }
   ]
 }
