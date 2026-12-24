@@ -1599,7 +1599,10 @@
   {
     "name": "Б0021Венге",
     "altName": "А21Венге",
-    "holes": 2400
+    "holes": 2400,
+    "totalAreaM": 51.6,
+    "totalEdgeM": 282.76,
+    "totalCutM": 657.04
   },
   {
     "name": "Б0042ВотанГрафит",
