@@ -536,7 +536,10 @@
   {
     "name": "Б00Ш4Вотан",
     "altName": "Ш4Вотан",
-    "holes": 1408
+    "holes": 1408,
+    "totalAreaM": 57.68,
+    "totalEdgeM": 329.4,
+    "totalCutM": 705.05
   },
   {
     "name": "Б0036Вотан",
@@ -2944,7 +2947,10 @@
   {
     "name": "Б0088Белый",
     "altName": "А88Белый",
-    "holes": 2408
+    "holes": 2408,
+    "totalAreaM": 53.67,
+    "totalEdgeM": 313.72,
+    "totalCutM": 762.28
   },
   {
     "name": "Б0088БелыйВотан",
