@@ -3520,5 +3520,13 @@
     "totalAreaM": 49.16,
     "totalEdgeM": 256.43,
     "totalCutM": 788.74
+  },
+  {
+    "name": "Б004Каньон",
+    "altName": "А4Каньон",
+    "holes": 1280,
+    "totalAreaM": 46.13,
+    "totalEdgeM": 285.52,
+    "totalCutM": 521.04
   }
 ]
