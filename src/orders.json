@@ -407,6 +407,126 @@
       "quantity": 60,
       "perPallet": 20,
       "acceptedAt": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "label": "Б0044Белый",
+      "quantity": 16,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б0021Вотан",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т34ВотанГрафит ",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б002Вотан",
+      "quantity": 32,
+      "perPallet": 32,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б0083Белый",
+      "quantity": 200,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "СтолЦарга110*60БелыйБелыеНожки",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б0078Белый",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С6Белый",
+      "quantity": 42,
+      "perPallet": 14,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш1Белый",
+      "quantity": 54,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т32ВотанГрафитЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш8",
+      "quantity": 27,
+      "perPallet": 27,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т38ВотанБелыйЗР",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б0043ВотанГрафит",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б004Вотан",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б0073Белый",
+      "quantity": 68,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т34Белый",
+      "quantity": 200,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т38БелыйЗР",
+      "quantity": 200,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т36БелыйЗР",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т38ВотанГрафитЗР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С11Белый",
+      "quantity": 72,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-27T00:00:00.000Z"
     }
   ]
 }
