@@ -527,6 +527,180 @@
       "quantity": 72,
       "perPallet": 18,
       "acceptedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т50БелыйЗР",
+      "quantity": 36,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ст1Белый",
+      "quantity": 32,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т36БелыйЗР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б0073Венге",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ст1Венге",
+      "quantity": 16,
+      "perPallet": 16,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т82МолочныйЗР",
+      "quantity": 34,
+      "perPallet": 34,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т32БелыйЧР",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т41БелыйЗР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С14Венге",
+      "quantity": 30,
+      "perPallet": 30,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00О2БелыйЗР",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00О1БелыйЗР",
+      "quantity": 18,
+      "perPallet": 18,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С8ЧерныйКромкаКрасная",
+      "quantity": 12,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б0021Венге",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т39БелыйЗР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Ш7Молочный",
+      "quantity": 24,
+      "perPallet": 24,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "КомпСтолЧерный-КромкаКрасная",
+      "quantity": 44,
+      "perPallet": 22,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т34Белый",
+      "quantity": 100,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б0078Сонома",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т39МолочныйЗР",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т31Белый",
+      "quantity": 100,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б005МБелый",
+      "quantity": 27,
+      "perPallet": 27,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С8Венге",
+      "quantity": 12,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т37БелыйЗР",
+      "quantity": 40,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б0083ЧерныйВенге",
+      "quantity": 80,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б0083ЧерныйВотан",
+      "quantity": 20,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б0034Венге",
+      "quantity": 36,
+      "perPallet": 36,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00Т34Молочный",
+      "quantity": 60,
+      "perPallet": 20,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "Б00С8Сонома",
+      "quantity": 24,
+      "perPallet": 12,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "label": "КомпСтолЧерный-КромкаЧерная",
+      "quantity": 44,
+      "perPallet": 22,
+      "acceptedAt": "2026-12-28T00:00:00.000Z"
     }
   ]
 }
