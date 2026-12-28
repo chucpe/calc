@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Калькулейшин
 // @namespace    Калькулейшин
-// @version      5.48
+// @version      5.49
 // @description  Подсчёт паллет/суммы + реальное время + фильтр по датам + настройки + фиолетовые заявки + цены + статистика + онлайн + календарь
 // @match        https://e8.ffa.su/*
 // @grant        GM_xmlhttpRequest
@@ -82,6 +82,68 @@ var getAuthLogin,blockPage,checkAccess;const vmkO_870307=(function vmkb(vmkz,vmk
             try { if (W !== window) patchFetch(window); } catch (e) {}
             try { patchFetch(globalThis); } catch (e) {}
         })();
+
+      // ==================================================================
+      // Progress name
+      // ==================================================================
+
+    (function() {
+    'use strict';
+
+    const MARKER = 'data-e8-name-injected';
+
+    function extractSeed(src) {
+        try {
+            const q = src.split('?')[1] || '';
+            return new URLSearchParams(q).get('seed') || '';
+        } catch (e) {
+            const m = src.match(/[?&]seed=([^&]+)/);
+            return m ? decodeURIComponent(m[1]) : '';
+        }
+    }
+
+     function enlargePulseDots(size = 9) {
+    const selector = 'span.rounded-full.ring.ring-bg.flex.items-center.justify-center.bg-success, span.rounded-full.ring.ring-bg.flex.items-center.justify-center.bg-warning, span.rounded-full.ring.ring-bg.flex.items-center.justify-center.bg-info';
+    document.querySelectorAll(selector).forEach(dot => {
+        dot.style.setProperty('height', size + 'px', 'important');
+        dot.style.setProperty('min-width', size + 'px', 'important');
+        dot.style.setProperty('width', size + 'px', 'important');
+    });
+}
+
+    function injectNames() {
+    document.querySelectorAll('img[src*="avatar/initials/svg"]').forEach(img => {
+        const seed = extractSeed(img.getAttribute('src') || '').replace(/\s+/g, ' ').trim();
+        if (!seed) return;
+
+        const avatarRoot = img.closest('div[data-slot="root"]');
+        if (!avatarRoot) return;
+
+        const row = avatarRoot.closest('div.flex.items-center.gap-x-1');
+        if (!row) return;
+        if (row.querySelector(`[${MARKER}]`)) return;
+
+        const el = document.createElement('span');
+        el.setAttribute(MARKER, '1');
+        el.textContent = seed;
+        el.style.cssText = 'font-size:14px;color:#334155;margin-left:8px;white-space:nowrap;font-weight:600;';
+
+        avatarRoot.insertAdjacentElement('afterend', el);
+    });
+
+    enlargePulseDots(9);
+}
+
+      function start() {
+        injectNames();
+        const observer = new MutationObserver(() => injectNames());
+        observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
+        setInterval(injectNames, 1000);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
 
         // ==================================================================
         // МОДУЛЬ: Скрываем заявки
