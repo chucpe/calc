@@ -1428,7 +1428,10 @@
   {
     "name": "Б00Ш7Молочный",
     "altName": "Ш7Молочный",
-    "holes": 1152
+    "holes": 1152,
+    "totalAreaM": 51.27,
+    "totalEdgeM": 282.14,
+    "totalCutM": 658.75
   },
   {
     "name": "Б0044Сонома",
