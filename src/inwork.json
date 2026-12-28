@@ -1,16 +1,5 @@
 [
   {
-    "id": "ac02f031-58a7-47f4-a1c0-f9eadf03487b",
-    "name": "Б00С8ЧерныйКромкаКрасная",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
     "id": "c7bd78cf-c393-4fb6-8b7c-245036a9315d",
     "name": "Б00С8Венге",
     "firstName": "",
@@ -277,6 +266,17 @@
   {
     "id": "a504b1cf-33ca-4c08-b486-efefe7afae06",
     "name": "Б00С11Сонома",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "ac02f031-58a7-47f4-a1c0-f9eadf03487b",
+    "name": "Б00С8ЧерныйКромкаКрасная",
     "firstName": "",
     "lastName": "",
     "status": "Не назначен",
