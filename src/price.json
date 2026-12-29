@@ -3676,5 +3676,13 @@
     "totalAreaM": 44.9,
     "totalEdgeM": 230.71,
     "totalCutM": 640.9
+  },
+  {
+    "name": "Б00О7Белый",
+    "altName": "О7Белый",
+    "holes": 2240,
+    "totalAreaM": 50.83,
+    "totalEdgeM": 658.78,
+    "totalCutM": 935.64
   }
 ]
