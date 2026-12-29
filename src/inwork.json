@@ -1,29 +1,18 @@
 [
   {
+    "id": "a4e59ef7-e411-4024-8ea6-3f3349e2d3a8",
+    "name": "Б00Ст1Вотан",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
     "id": "2ebf6ec6-0294-4b0a-9ce9-d35d024e23dc",
     "name": "Б00Т29СономаБелыйЗР",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
-    "id": "526d7a57-7b99-4e56-b2ce-91b4ed06e7cf",
-    "name": "Б00Т32МолочныйЗР",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
-    "id": "1cc3cac9-1488-4a78-bf59-1d6005112013",
-    "name": "Б00Т39СономаБелыйЗР",
     "firstName": "",
     "lastName": "",
     "status": "Не назначен",
@@ -46,6 +35,17 @@
   {
     "id": "6fd84588-3879-4ce8-b14d-51ff5253c29a",
     "name": "Б00Т34СономаБелый ",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "201dc0a1-9378-406b-ae17-b8bee67a6d47",
+    "name": "Б00Т34ВотанБелый",
     "firstName": "",
     "lastName": "",
     "status": "Не назначен",
@@ -132,30 +132,8 @@
     "execCount": 1
   },
   {
-    "id": "885f0622-f042-462d-bc18-712c7f6eaf39",
-    "name": "Б00С8БелыйКромкаЧерная",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
     "id": "9aaf878d-8c66-4f2e-bf30-a8b60bc3ac6d",
     "name": "Б00Т32ГрафитЗР",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
-    "id": "8a2f8850-750a-49ae-b5c4-286d90832d42",
-    "name": "Б00С6Графит",
     "firstName": "",
     "lastName": "",
     "status": "Не назначен",
@@ -187,6 +165,17 @@
     "execCount": 1
   },
   {
+    "id": "5dc3822a-b716-4108-9c6f-cfb55ca2cdac",
+    "name": "Б00О7Белый",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
     "id": "d6bcb1a3-f912-43ea-8d40-4c4f77e99f64",
     "name": "Б00Т41МолочныйЗР",
     "firstName": "",
@@ -195,6 +184,50 @@
     "date": "",
     "startDateTime": null,
     "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "526d7a57-7b99-4e56-b2ce-91b4ed06e7cf",
+    "name": "Б00Т32МолочныйЗР",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "1cc3cac9-1488-4a78-bf59-1d6005112013",
+    "name": "Б00Т39СономаБелыйЗР",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "885f0622-f042-462d-bc18-712c7f6eaf39",
+    "name": "Б00С8БелыйКромкаЧерная",
+    "firstName": "Валерий",
+    "lastName": "Петров",
+    "status": "Завершен",
+    "date": "29.12.2026 23:35",
+    "startDateTime": "2026-12-29T19:27:27.289Z",
+    "cancelDateTime": "2026-12-29T20:35:20.987Z",
+    "execCount": 1
+  },
+  {
+    "id": "8a2f8850-750a-49ae-b5c4-286d90832d42",
+    "name": "Б00С6Графит",
+    "firstName": "Валерий",
+    "lastName": "Петров",
+    "status": "Завершен",
+    "date": "30.12.2026 00:48",
+    "startDateTime": "2026-12-29T20:44:32.163Z",
+    "cancelDateTime": "2026-12-29T21:48:58.080Z",
     "execCount": 1
   },
   {
