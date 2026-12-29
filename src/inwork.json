@@ -11,28 +11,6 @@
     "execCount": 1
   },
   {
-    "id": "2ebf6ec6-0294-4b0a-9ce9-d35d024e23dc",
-    "name": "Б00Т29СономаБелыйЗР",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
-    "id": "c3a9c77c-9c45-4b2b-b846-afb83e0b08cf",
-    "name": "Б00Т38СономаБелыйЗР",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
     "id": "6fd84588-3879-4ce8-b14d-51ff5253c29a",
     "name": "Б00Т34СономаБелый ",
     "firstName": "",
@@ -143,17 +121,6 @@
     "execCount": 1
   },
   {
-    "id": "9e9bf692-c061-40f9-9202-3776dd4f5869",
-    "name": "Б00С11Графит",
-    "firstName": "",
-    "lastName": "",
-    "status": "Не назначен",
-    "date": "",
-    "startDateTime": null,
-    "cancelDateTime": null,
-    "execCount": 1
-  },
-  {
     "id": "87fb5047-f678-4110-9a39-24500f86c1fa",
     "name": "Б00Т35БелыйЧР",
     "firstName": "",
@@ -184,6 +151,39 @@
     "date": "",
     "startDateTime": null,
     "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "2ebf6ec6-0294-4b0a-9ce9-d35d024e23dc",
+    "name": "Б00Т29СономаБелыйЗР",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "c3a9c77c-9c45-4b2b-b846-afb83e0b08cf",
+    "name": "Б00Т38СономаБелыйЗР",
+    "firstName": "",
+    "lastName": "",
+    "status": "Не назначен",
+    "date": "",
+    "startDateTime": null,
+    "cancelDateTime": null,
+    "execCount": 1
+  },
+  {
+    "id": "9e9bf692-c061-40f9-9202-3776dd4f5869",
+    "name": "Б00С11Графит",
+    "firstName": "Валерий",
+    "lastName": "Петров",
+    "status": "Завершен",
+    "date": "30.12.2026 01:55",
+    "startDateTime": "2026-12-29T22:02:37.678Z",
+    "cancelDateTime": "2026-12-29T22:55:09.987Z",
     "execCount": 1
   },
   {
